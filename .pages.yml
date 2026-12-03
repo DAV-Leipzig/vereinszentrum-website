@@ -1,0 +1,145 @@
+# Konfiguration für Pages CMS (https://app.pagescms.org)
+# Redakteurinnen und Redakteure melden sich dort mit ihrem GitHub-Konto an.
+media:
+  - name: bilder
+    label: Bilder
+    input: public/images
+    output: /images
+    categories: [image]
+  - name: unterlagen
+    label: Unterlagen (PDF)
+    input: public/unterlagen
+    output: /unterlagen
+    extensions: [pdf]
+
+content:
+  - name: news
+    label: Neuigkeiten
+    type: collection
+    path: src/content/news
+    filename: "{year}-{month}-{primary}.md"
+    view:
+      fields: [titel, datum, entwurf]
+      sort: [datum]
+      default:
+        sort: datum
+        order: desc
+    fields:
+      - name: titel
+        label: Titel
+        type: string
+        required: true
+      - name: datum
+        label: Datum
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: zusammenfassung
+        label: Kurztext (für Übersicht und Suchmaschinen)
+        type: text
+        required: true
+      - name: bild
+        label: Bild (optional)
+        type: image
+        options:
+          media: bilder
+      - name: bild_alt
+        label: Bildbeschreibung (Alternativtext)
+        type: string
+      - name: entwurf
+        label: Entwurf (nicht veröffentlichen)
+        type: boolean
+        default: false
+      - name: body
+        label: Text
+        type: rich-text
+
+  - name: zeitplan
+    label: Zeitplan
+    type: file
+    path: src/data/zeitplan.yml
+    fields:
+      - name: meilensteine
+        label: Meilensteine (Reihenfolge = Anzeige)
+        type: object
+        list: true
+        fields:
+          - { name: zeitraum, label: Zeitraum, type: string, required: true }
+          - { name: titel, label: Titel, type: string, required: true }
+          - { name: text, label: Beschreibung, type: text }
+          - name: status
+            label: Status
+            type: select
+            required: true
+            options:
+              values: [erledigt, aktuell, geplant]
+
+  - name: unterlagen
+    label: Unterlagen
+    type: file
+    path: src/data/unterlagen.yml
+    fields:
+      - name: dokumente
+        label: Dokumente
+        type: object
+        list: true
+        fields:
+          - { name: titel, label: Titel, type: string, required: true }
+          - name: datum
+            label: Datum
+            type: date
+            options:
+              format: yyyy-MM-dd
+          - { name: beschreibung, label: Beschreibung, type: string }
+          - name: datei
+            label: PDF-Datei
+            type: file
+            required: true
+            options:
+              media: unterlagen
+
+  - name: faq
+    label: Häufige Fragen
+    type: file
+    path: src/data/faq.yml
+    fields:
+      - name: fragen
+        label: Fragen
+        type: object
+        list: true
+        fields:
+          - { name: frage, label: Frage, type: string, required: true }
+          - { name: antwort, label: Antwort, type: text, required: true }
+
+  - name: kennzahlen
+    label: Kennzahlen
+    type: file
+    path: src/data/kennzahlen.yml
+    fields:
+      - name: eintraege
+        label: Kennzahlen (nur aus dem Arbeitsstand übernehmen)
+        type: object
+        list: true
+        fields:
+          - { name: wert, label: Wert, type: string, required: true }
+          - { name: label, label: Beschriftung, type: string, required: true }
+
+  - name: einstellungen
+    label: Einstellungen
+    type: file
+    path: src/data/einstellungen.yml
+    fields:
+      - { name: titel, label: Seitentitel, type: string }
+      - { name: untertitel, label: Untertitel, type: text }
+      - { name: planungsstand, label: Hinweis Planungsstand (Fußzeile), type: string }
+      - { name: kontakt_email, label: Kontakt-E-Mail, type: string }
+      - { name: newsletter_url, label: Link zur Newsletter-Anmeldung, type: string }
+      - name: spenden
+        label: Spendenkonto
+        type: object
+        fields:
+          - { name: kontoinhaber, label: Kontoinhaber, type: string }
+          - { name: iban, label: IBAN, type: string }
+          - { name: bic, label: BIC, type: string }
+          - { name: verwendungszweck, label: Verwendungszweck, type: string }

@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import { loadData, formatDate } from '../lib/data.js';
+const { dokumente = [] } = loadData('unterlagen');
+const sortiert = [...dokumente].sort((a, b) => new Date(b.datum) - new Date(a.datum));
+---
+<Base title="Unterlagen" description="Präsentationen, Beschlüsse und Pläne zum Vereinszentrum Leipzig">
+  <section>
+    <div class="wrap prose">
+      <p class="kicker">Unterlagen</p>
+      <h1>Dokumente zum Download</h1>
+      <p>Präsentationen, Beschlüsse und Planstände. Alle Pläne sind Entwürfe und können sich ändern.</p>
+      {sortiert.length === 0
+        ? <p class="karte">Die ersten Unterlagen stellen wir nach der Mitgliederversammlung am 7. Dezember 2026 hier bereit.</p>
+        : <ul class="docs">
+            {sortiert.map((d) => (
+              <li class="karte">
+                <a href={d.datei} download>{d.titel}</a>
+                <span class="hinweis">{formatDate(d.datum)}{d.beschreibung ? ` · ${d.beschreibung}` : ''}</span>
+              </li>
+            ))}
+          </ul>}
+    </div>
+  </section>
+</Base>
+<style>
+  .docs { list-style: none; padding: 0; display: grid; gap: 1rem; }
+  .docs li { display: flex; flex-direction: column; gap: .25rem; }
+  .docs a { font-weight: 600; }
+</style>

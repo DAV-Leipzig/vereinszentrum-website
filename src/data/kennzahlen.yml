@@ -1,0 +1,10 @@
+# Zahlen nur aus „Arbeitsstand_Kennzahlen_Vereinszentrum“ übernehmen.
+eintraege:
+  - wert: "8.600"
+    label: Mitglieder – größter Sportverein Leipzigs
+  - wert: "50.000"
+    label: Eintritte pro Jahr (Planungsziel)
+  - wert: "ca. 12 Mio. €"
+    label: Investition (Schätzung, Planungsstand)
+  - wert: "2030"
+    label: geplante Eröffnung

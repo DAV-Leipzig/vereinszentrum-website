@@ -1,0 +1,211 @@
+---
+import Base from '../layouts/Base.astro';
+import { loadData, getNews, formatDate } from '../lib/data.js';
+
+const cfg = loadData('einstellungen');
+const { eintraege: kennzahlen = [] } = loadData('kennzahlen');
+const { meilensteine = [] } = loadData('zeitplan');
+const { fragen = [] } = loadData('faq');
+const news = getNews().slice(0, 3);
+
+const bereiche = [
+  ['Seilklettern', 'Große Halle für Breiten- und Leistungssport, Wandhöhen bis 17 m, Lead und Speed.'],
+  ['Bouldern', 'Boulderbereich mit Trainings- und Kraftraum.'],
+  ['Kurse & Familie', 'Eigener Bereich für Kurse, Kinder und Familien mit niedrigeren Wänden.'],
+  ['Vereinsleben', 'Seminar- und Jugendräume, Geschäftsstelle und Café als Treffpunkt.'],
+  ['Draußen', 'Außenkletteranlage auf dem Gelände des Gleisdreiecks.'],
+  ['Kultur & Denkmal', 'Das Industriedenkmal bleibt sichtbar und wird für die Öffentlichkeit zugänglich.'],
+];
+const statusLabel = { erledigt: 'erledigt', aktuell: 'aktuell', geplant: 'geplant' };
+---
+<Base>
+  <section class="hero section-dunkel">
+    <div class="wrap">
+      <p class="kicker">DAV Sektion Leipzig · Kletterkraftwerk Leipzig</p>
+      <h1>Ein Zuhause für unseren Verein – im alten Bahnkraftwerk am Gleisdreieck</h1>
+      <p class="lead">{cfg.untertitel}</p>
+      <p class="hero-cta">
+        <a class="btn" href="#zeitplan">Zum Projektstand</a>
+        <a class="btn btn-outline" href="#unterstuetzen">Unterstützen</a>
+      </p>
+      <figure class="hero-bild">
+        <div class="platzhalter" role="img" aria-label="Platzhalter für Visualisierung">Visualisierung folgt</div>
+        <figcaption class="hinweis">Libero Architekten · Planungsstand, Änderungen vorbehalten</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="kennzahlen section-weiss" aria-label="Kennzahlen">
+    <div class="wrap grid grid-4">
+      {kennzahlen.map((k) => (
+        <div class="zahl">
+          <span class="zahl-wert">{k.wert}</span>
+          <span class="zahl-label">{k.label}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section id="projekt">
+    <div class="wrap">
+      <p class="kicker">Das Projekt</p>
+      <h2>Was am Gleisdreieck entstehen soll</h2>
+      <div class="prose">
+        <p>Die Sektion Leipzig des Deutschen Alpenvereins ist mit rund 8.600 Mitgliedern der größte Sportverein der Stadt. Was fehlt, ist ein eigenes Zuhause: ein Ort zum Klettern, Lernen und Zusammenkommen.</p>
+        <p>Im ehemaligen Bahnkraftwerk auf dem Gleisdreieck (erbaut 1904/05) soll deshalb ein Vereinszentrum mit Kletterhalle als Kern entstehen. Das Gebäude ist Kultur- und technisches Denkmal. Die großen Hallen bieten die Raumhöhe, die modernes Seilklettern braucht – ohne das Bauwerk zu zerteilen.</p>
+      </div>
+      <div class="grid grid-3 bereiche">
+        {bereiche.map(([t, d]) => <div class="karte"><h3>{t}</h3><p>{d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section id="ort" class="section-weiss">
+    <div class="wrap grid grid-2 ort">
+      <div>
+        <p class="kicker">Ort und Denkmal</p>
+        <h2>Industriekultur erhalten, Sport ermöglichen</h2>
+        <p>Das Bahnkraftwerk gehört der Leipziger Club- und Kulturstiftung. Die Sektion nutzt es über ein Erbbaurecht. Ziegelfassade, sichtbare Fachwerkträger und Kranbrücken bleiben erhalten und prägen später auch die Kletterhalle.</p>
+        <p>Für das Gelände gilt: keine zusätzliche Versiegelung. Neu hinzu kommt im Außenbereich ein Kletterturm.</p>
+      </div>
+      <figure>
+        <div class="platzhalter hell" role="img" aria-label="Platzhalter für Foto oder Lageplan">Foto / Lageplan folgt</div>
+        <figcaption class="hinweis">Planungsstand, Änderungen vorbehalten</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="zeitplan">
+    <div class="wrap">
+      <p class="kicker">Zeitplan</p>
+      <h2>Wo das Projekt steht</h2>
+      <p class="lead">Wir gehen Schritt für Schritt vor. Über Bau und Finanzierung entscheidet die Mitgliederversammlung erst, wenn belastbare Kosten vorliegen.</p>
+      <ol class="zeitleiste">
+        {meilensteine.map((m) => (
+          <li class={`ms ms-${m.status}`}>
+            <span class="ms-zeit">{m.zeitraum}</span>
+            <h3>{m.titel} <span class="ms-status">{statusLabel[m.status] ?? ''}</span></h3>
+            {m.text && <p>{m.text}</p>}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section id="news" class="section-weiss">
+    <div class="wrap">
+      <p class="kicker">Neuigkeiten</p>
+      <h2>Aktuelles aus dem Projekt</h2>
+      <div class="grid grid-3">
+        {news.map((n) => (
+          <article class="karte">
+            <p class="hinweis">{formatDate(n.datum)}</p>
+            <h3><a href={`/news/${n.slug}/`}>{n.titel}</a></h3>
+            <p>{n.zusammenfassung}</p>
+          </article>
+        ))}
+      </div>
+      <p><a href="/news/">Alle Neuigkeiten</a> · <a href="/unterlagen/">Unterlagen zum Download</a></p>
+    </div>
+  </section>
+
+  <section id="unterstuetzen" class="section-dunkel">
+    <div class="wrap">
+      <p class="kicker">Unterstützen</p>
+      <h2>Mach mit beim Vereinszentrum</h2>
+      <div class="grid grid-3">
+        <div>
+          <h3>Mitanpacken</h3>
+          <p>Bei Arbeitseinsätzen am Gleisdreieck räumen wir gemeinsam auf und bereiten das Gebäude vor. Termine kündigen wir hier und im Newsletter an.</p>
+        </div>
+        <div>
+          <h3>Spenden</h3>
+          <p>{cfg.spenden.kontoinhaber}<br />IBAN: {cfg.spenden.iban}<br />BIC: {cfg.spenden.bic}<br />Verwendungszweck: {cfg.spenden.verwendungszweck}</p>
+        </div>
+        <div>
+          <h3>Sponsoring</h3>
+          <p>Unternehmen können das Vereinszentrum als Sponsor in den Stufen Bronze, Silber oder Gold unterstützen. Sprich uns an.</p>
+          <p><a class="btn" href={`mailto:${cfg.kontakt_email}?subject=Sponsoring%20Vereinszentrum`}>Sponsoring anfragen</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <p class="kicker">Fragen und Antworten</p>
+      <h2>Häufige Fragen</h2>
+      <div class="faq">
+        {fragen.map((f) => (
+          <details>
+            <summary>{f.frage}</summary>
+            <p>{f.antwort}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt" class="section-weiss">
+    <div class="wrap grid grid-2">
+      <div>
+        <p class="kicker">Kontakt</p>
+        <h2>Fragen, Ideen, Hinweise?</h2>
+        <p>Schreib uns – wir antworten so schnell es ehrenamtlich geht.</p>
+        <p><a class="btn" href={`mailto:${cfg.kontakt_email}`}>{cfg.kontakt_email}</a></p>
+      </div>
+      <div>
+        <h3>Newsletter</h3>
+        {cfg.newsletter_url
+          ? <p>Erhalte Neuigkeiten zum Vereinszentrum per E-Mail.</p><p><a class="btn" href={cfg.newsletter_url} rel="noopener">Zum Newsletter anmelden</a></p>
+          : <p>Die Anmeldung für Projekt-Updates per E-Mail folgt in Kürze.</p>}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding-bottom: 0; }
+  .hero h1 { max-width: 20ch; }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; margin: 2rem 0 2.5rem; }
+  .hero-bild { margin: 0; }
+  .hero-bild figcaption { padding: .5rem 0 1.5rem; }
+  .platzhalter {
+    aspect-ratio: 16 / 7; display: grid; place-items: center; border-radius: 6px;
+    background: linear-gradient(135deg, #4a505b, #2b2f36); color: var(--linie);
+    font-family: var(--font-cond); font-size: 1.3rem; letter-spacing: .05em;
+  }
+  .platzhalter.hell { aspect-ratio: 4 / 3; background: linear-gradient(135deg, #e7e3dc, #d3d8de); color: var(--grau); }
+  figure { margin: 0; }
+  figcaption { margin-top: .4rem; }
+
+  .kennzahlen { padding: 2.5rem 0; }
+  .zahl { display: flex; flex-direction: column; border-left: 4px solid var(--akzent); padding-left: 1rem; }
+  .zahl-wert { font-family: var(--font-cond); font-weight: 600; font-size: 2.2rem; line-height: 1.1; }
+  .zahl-label { color: var(--grau); font-size: .95rem; }
+
+  .bereiche { margin-top: 2.5rem; }
+  .bereiche p { margin: 0; }
+  .ort { align-items: center; }
+
+  .zeitleiste { list-style: none; margin: 2.5rem 0 0; padding: 0 0 0 1.75rem; border-left: 3px solid var(--linie); }
+  .ms { position: relative; padding: 0 0 1.8rem; }
+  .ms::before {
+    content: ''; position: absolute; left: calc(-1.75rem - 9px); top: .35rem;
+    width: 15px; height: 15px; border-radius: 50%; background: var(--papier); border: 3px solid var(--linie);
+  }
+  .ms-erledigt::before { background: var(--grau); border-color: var(--grau); }
+  .ms-aktuell::before { background: var(--akzent); border-color: var(--akzent); box-shadow: 0 0 0 5px rgba(236,102,8,.2); }
+  .ms-zeit { font-family: var(--font-cond); font-weight: 600; color: var(--grau); }
+  .ms h3 { margin: .1rem 0 .3rem; }
+  .ms p { margin: 0; max-width: 42rem; }
+  .ms-status { font-family: var(--font); font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; padding: .15rem .5rem; border-radius: 3px; vertical-align: middle; background: var(--linie); color: var(--text); }
+  .ms-aktuell .ms-status { background: var(--akzent); color: var(--weiss); }
+  .ms-geplant .ms-status { background: transparent; border: 1px solid var(--linie); color: var(--grau); }
+
+  #unterstuetzen h3 { color: var(--akzent-hell); }
+
+  .faq details { background: var(--weiss); border-radius: 6px; margin-bottom: .75rem; padding: 0 1.25rem; }
+  .faq summary { cursor: pointer; font-weight: 600; padding: 1rem 0; }
+  .faq details p { margin: 0 0 1rem; max-width: 46rem; }
+</style>

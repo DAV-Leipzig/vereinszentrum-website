@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getNews, formatDate } from '../../lib/data.js';
+
+export function getStaticPaths() {
+  return getNews().map((n) => ({ params: { slug: n.slug }, props: { n } }));
+}
+const { n } = Astro.props;
+const { Content } = n;
+---
+<Base title={n.titel} description={n.zusammenfassung}>
+  <section>
+    <article class="wrap prose">
+      <p class="hinweis">{formatDate(n.datum, { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+      <h1>{n.titel}</h1>
+      {n.bild && <img src={n.bild} alt={n.bild_alt ?? ''} class="bild" />}
+      <Content />
+      <p><a href="/news/">← Alle Neuigkeiten</a></p>
+    </article>
+  </section>
+</Base>
+<style>
+  .bild { border-radius: 6px; margin: 1rem 0 1.5rem; }
+</style>

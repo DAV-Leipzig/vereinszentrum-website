@@ -1,0 +1,66 @@
+/* Master-Design „Kletterkraftwerk Leipzig“ – Farben aus der DAV-Farbwelt */
+:root {
+  --dunkel: #363b44;      /* Felsgrau d */
+  --grau: #707680;        /* Felsgrau m */
+  --linie: #a5aeb8;       /* Felsgrau l */
+  --akzent: #ec6608;      /* Kletterthemen d */
+  --akzent-hell: #f9b000; /* Kletterthemen l */
+  --papier: #f4f2ee;
+  --text: #23272e;
+  --weiss: #ffffff;
+  --max: 1120px;
+  --font: 'Fira Sans', system-ui, sans-serif;
+  --font-cond: 'Fira Sans Condensed', 'Fira Sans', system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--papier);
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--text); text-decoration-color: var(--akzent); text-underline-offset: 3px; }
+a:hover { color: var(--akzent); }
+:focus-visible { outline: 3px solid var(--akzent); outline-offset: 2px; }
+
+h1, h2, h3 { font-family: var(--font-cond); font-weight: 600; line-height: 1.15; margin: 0 0 .6em; }
+h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
+h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); }
+h3 { font-size: 1.3rem; }
+
+.wrap { width: min(100% - 2.5rem, var(--max)); margin-inline: auto; }
+section { padding: clamp(3rem, 7vw, 5.5rem) 0; }
+.section-dunkel { background: var(--dunkel); color: var(--weiss); }
+.section-dunkel a { color: var(--weiss); }
+.section-weiss { background: var(--weiss); }
+.kicker {
+  font-family: var(--font-cond); text-transform: uppercase; letter-spacing: .08em;
+  font-size: .9rem; font-weight: 600; color: var(--grau); margin-bottom: .5rem;
+}
+.section-dunkel .kicker { color: var(--akzent-hell); }
+.lead { font-size: 1.2rem; max-width: 46rem; }
+.hinweis { font-size: .85rem; color: var(--grau); }
+.section-dunkel .hinweis { color: var(--linie); }
+
+.btn {
+  display: inline-block; padding: .75rem 1.3rem; border-radius: 4px;
+  background: var(--akzent); color: var(--weiss); font-weight: 600; text-decoration: none;
+}
+.btn:hover { background: #c95405; color: var(--weiss); }
+.btn-outline { background: transparent; border: 2px solid currentColor; }
+.btn-outline:hover { background: rgba(255,255,255,.1); }
+
+.grid { display: grid; gap: 1.5rem; }
+@media (min-width: 760px) {
+  .grid-2 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .grid-4 { grid-template-columns: repeat(4, 1fr); }
+}
+.karte { background: var(--weiss); border-radius: 6px; padding: 1.5rem; border-top: 4px solid var(--akzent); }
+.prose { max-width: 46rem; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

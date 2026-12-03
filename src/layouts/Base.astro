@@ -1,0 +1,108 @@
+---
+import '@fontsource/fira-sans/400.css';
+import '@fontsource/fira-sans/400-italic.css';
+import '@fontsource/fira-sans/600.css';
+import '@fontsource/fira-sans-condensed/600.css';
+import '../styles/global.css';
+import { loadData } from '../lib/data.js';
+
+const { title, description } = Astro.props;
+const cfg = loadData('einstellungen');
+const pageTitle = title ? `${title} · ${cfg.titel}` : `${cfg.titel} – Kletterkraftwerk Leipzig`;
+const desc = description ?? cfg.untertitel;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const nav = [
+  ['/#projekt', 'Projekt'],
+  ['/#zeitplan', 'Zeitplan'],
+  ['/news/', 'Neuigkeiten'],
+  ['/unterlagen/', 'Unterlagen'],
+  ['/#unterstuetzen', 'Unterstützen'],
+  ['/#kontakt', 'Kontakt'],
+];
+---
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{pageTitle}</title>
+  <meta name="description" content={desc} />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:title" content={pageTitle} />
+  <meta property="og:description" content={desc} />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:locale" content="de_DE" />
+  <meta name="theme-color" content="#363b44" />
+</head>
+<body>
+  <a class="visually-hidden" href="#inhalt">Zum Inhalt springen</a>
+  <header class="kopf">
+    <div class="wrap kopf-inner">
+      <a href="/" class="marke">
+        <span class="marke-titel">Vereinszentrum Leipzig</span>
+        <span class="marke-sub">DAV Sektion Leipzig</span>
+      </a>
+      <details class="menu">
+        <summary>Menü</summary>
+        <nav aria-label="Hauptnavigation">
+          <ul>{nav.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="inhalt"><slot /></main>
+
+  <footer class="fuss">
+    <div class="wrap fuss-inner">
+      <div>
+        <strong>Vereinszentrum Leipzig – Kletterkraftwerk</strong><br />
+        Ein Projekt der Sektion Leipzig des Deutschen Alpenvereins e. V.<br />
+        <span class="hinweis">{cfg.planungsstand}</span>
+      </div>
+      <ul>
+        <li><a href="https://www.dav-leipzig.de" rel="noopener">dav-leipzig.de</a></li>
+        <li><a href="/impressum/">Impressum</a></li>
+        <li><a href="/datenschutz/">Datenschutz</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
+
+<style>
+  .kopf { position: sticky; top: 0; z-index: 10; background: var(--dunkel); color: var(--weiss); }
+  .kopf-inner { display: flex; align-items: center; justify-content: space-between; min-height: 4rem; }
+  .marke { color: var(--weiss); text-decoration: none; display: flex; flex-direction: column; line-height: 1.1; }
+  .marke-titel { font-family: var(--font-cond); font-weight: 600; font-size: 1.25rem; }
+  .marke-sub { font-size: .8rem; color: var(--linie); }
+  .menu summary { cursor: pointer; list-style: none; font-weight: 600; padding: .5rem 0; }
+  .menu summary::-webkit-details-marker { display: none; }
+  .menu ul { list-style: none; margin: 0; padding: 0; }
+  .menu a { color: var(--weiss); text-decoration: none; display: block; padding: .6rem 0; }
+  .menu a:hover { color: var(--akzent-hell); }
+  @media (max-width: 899px) {
+    .menu[open] nav { position: absolute; left: 0; right: 0; top: 4rem; background: var(--dunkel); padding: .5rem 1.25rem 1rem; border-top: 1px solid var(--grau); }
+  }
+  @media (min-width: 900px) {
+    .menu summary { display: none; }
+    .menu nav { display: block !important; }
+    .menu ul { display: flex; gap: 1.6rem; }
+  }
+  .fuss { background: var(--text); color: var(--linie); padding: 2.5rem 0; font-size: .95rem; }
+  .fuss strong { color: var(--weiss); }
+  .fuss a { color: var(--weiss); }
+  .fuss-inner { display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between; }
+  .fuss ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.5rem; flex-wrap: wrap; }
+</style>
+
+<script>
+  // Auf großen Bildschirmen ist die Navigation immer offen
+  const menu = document.querySelector('.menu');
+  const mq = window.matchMedia('(min-width: 900px)');
+  const sync = () => { if (menu) menu.open = mq.matches; };
+  sync(); mq.addEventListener('change', sync);
+  menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => { if (!mq.matches) menu.open = false; }));
+</script>
