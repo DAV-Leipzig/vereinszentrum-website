@@ -1,12 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
 import { loadData, getNews, formatDate } from '../lib/data.js';
+import Slider from '../components/Slider.astro';
+import Bild from '../components/Bild.astro';
 
 const cfg = loadData('einstellungen');
 const { eintraege: kennzahlen = [] } = loadData('kennzahlen');
 const { meilensteine = [] } = loadData('zeitplan');
 const { fragen = [] } = loadData('faq');
 const news = getNews().slice(0, 3);
+const bilder = loadData('bilder');
+const vorentwurf = (bilder.planung ?? []).find((g) => g.titel === 'Vorentwurf')?.bilder ?? [];
 
 const bereiche = [
   ['Seilklettern', 'Große Halle für Breiten- und Leistungssport, Wandhöhen bis 17\u00a0m, Lead und Speed.'],
@@ -22,20 +26,20 @@ const statusLabel = { erledigt: 'erledigt', aktuell: 'aktuell', geplant: 'geplan
 ---
 <Base>
   <section class="hero" aria-label="Einstieg">
-    <figure class="hero-bild">
-      <div class="platzhalter" role="img" aria-label="Platzhalter für Visualisierung des Bahnkraftwerks">Visualisierung folgt</div>
+    <div class="hero-bild">
+      <Slider bilder={bilder.hero ?? []} label="Visualisierungen und Fotos des Vereinszentrums" variant="hero" gruppe="hero" eager />
       <div class="hero-formen" aria-hidden="true">
         <div class="kk-form kk-form--p1 kk-lage-9"></div>
         <div class="kk-form kk-form--p5 kk-lage-3"></div>
       </div>
-      <figcaption class="hinweis wrap">Libero Architekten · Planungsstand, Änderungen vorbehalten</figcaption>
-    </figure>
+    </div>
     <div class="wrap hero-text">
       <span class="entwurf">Entwurf · {cfg.planungsstand.split('·')[0].trim()}</span>
       <h1 class="kk-headline kk-schraeg">Kletter&shy;kraftwerk<br /><span>Leipzig</span></h1>
       <p class="lead">Ein Zuhause für unseren Verein – das neue Vereinszentrum der DAV Sektion Leipzig im alten Bahnkraftwerk am Gleisdreieck.</p>
       <p class="hero-cta">
-        <a class="btn" href="#zeitplan">Zum Projektstand</a>
+        <a class="btn" href="/planung/">Pläne und Bilder</a>
+        <a class="btn btn-dunkel" href="#zeitplan">Zum Projektstand</a>
         <a class="btn btn-dunkel" href="#unterstuetzen">Unterstützen</a>
       </p>
     </div>
@@ -72,6 +76,34 @@ const statusLabel = { erledigt: 'erledigt', aktuell: 'aktuell', geplant: 'geplan
     </div>
   </section>
 
+  {(bilder.heute_morgen ?? []).length > 0 && (
+    <section id="heute-morgen" class="section-dunkel" aria-labelledby="heute-morgen-titel">
+      <div class="wrap">
+        <p class="kicker">Heute und morgen</p>
+        <h2 id="heute-morgen-titel" class="kk-schraeg">Aus alten Hallen wird ein Vereinszentrum</h2>
+        <p class="lead">Links das Gebäude, wie es heute steht. Rechts, wie es nach dem Vorentwurf aussehen könnte.</p>
+        {bilder.heute_morgen.map((p) => (
+          <div class="paar">
+            <div class="paar-text">
+              <h3>{p.titel}</h3>
+              {p.text && <p>{p.text}</p>}
+            </div>
+            <div class="paar-bilder">
+              <div class="paar-bild">
+                <span class="paar-marke">Heute</span>
+                <Bild b={{ ...p.heute, titel: undefined }} gruppe="heute-morgen" sizes="(min-width: 760px) 600px, 100vw" />
+              </div>
+              <div class="paar-bild">
+                <span class="paar-marke paar-marke--morgen">Entwurf</span>
+                <Bild b={{ ...p.morgen, titel: undefined }} gruppe="heute-morgen" sizes="(min-width: 760px) 600px, 100vw" />
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
   <section id="ort" class="section-flaeche">
     <div class="wrap grid grid-2 ort">
       <div>
@@ -80,12 +112,40 @@ const statusLabel = { erledigt: 'erledigt', aktuell: 'aktuell', geplant: 'geplan
         <p>Das Bahnkraftwerk gehört der Leipziger Club- und Kulturstiftung. Die Sektion nutzt es über ein Erbbaurecht. Ziegelfassade, sichtbare Fachwerkträger und Kranbrücken bleiben erhalten und prägen später auch die Kletterhalle.</p>
         <p>Für das Gelände gilt: keine zusätzliche Versiegelung. Neu hinzu kommt im Außenbereich ein Kletterturm.</p>
       </div>
-      <figure>
-        <div class="platzhalter ort-bild" role="img" aria-label="Platzhalter für Foto oder Lageplan">Foto / Lageplan folgt</div>
-        <figcaption class="hinweis">Planungsstand, Änderungen vorbehalten</figcaption>
-      </figure>
+      {bilder.ort
+        ? <Bild b={bilder.ort} gruppe="ort" class="ort-bild" sizes="(min-width: 760px) 600px, 100vw" />
+        : <figure><div class="platzhalter ort-bild" role="img" aria-label="Platzhalter für Foto oder Lageplan">Foto / Lageplan folgt</div></figure>}
     </div>
   </section>
+
+  {(bilder.rundgang ?? []).length > 0 && (
+    <section id="rundgang" aria-labelledby="rundgang-titel">
+      <div class="wrap">
+        <p class="kicker">Rundgang</p>
+        <h2 id="rundgang-titel" class="kk-schraeg">Das Bahnkraftwerk heute</h2>
+        <p class="lead">Kathedrale, Große Halle, Kohlebunker: Ein Blick in die Gebäudeteile, die das Vereinszentrum aufnehmen sollen.</p>
+      </div>
+      <div class="wrap slider-rand">
+        <Slider bilder={bilder.rundgang} label="Fotos aus dem Bahnkraftwerk" gruppe="rundgang" />
+      </div>
+    </section>
+  )}
+
+  {vorentwurf.length > 0 && (
+    <section id="plaene" class="section-flaeche" aria-labelledby="plaene-titel">
+      <div class="wrap">
+        <p class="kicker">Planung</p>
+        <h2 id="plaene-titel" class="kk-schraeg">Der Vorentwurf</h2>
+        <p class="lead">Libero Architekten haben den Vorentwurf erarbeitet: wie Hallen, Räume und Außenbereich zusammenspielen. Ein Klick auf einen Plan vergrößert ihn.</p>
+      </div>
+      <div class="wrap slider-rand">
+        <Slider bilder={vorentwurf} label="Pläne des Vorentwurfs" variant="plan" gruppe="vorentwurf" />
+      </div>
+      <div class="wrap">
+        <p class="mehr"><a class="btn" href="/planung/">Alle Pläne und Bilder ansehen</a></p>
+      </div>
+    </section>
+  )}
 
   <section id="zeitplan">
     <div class="wrap">
@@ -177,12 +237,10 @@ const statusLabel = { erledigt: 'erledigt', aktuell: 'aktuell', geplant: 'geplan
 </Base>
 
 <style>
-  /* Hero: Bild, darüber eine Kette aus zwei Grundformen (P1, P5) */
+  /* Hero: Slider, darüber eine Kette aus zwei Grundformen (P1, P5) */
   .hero { padding: 0; }
   .hero-bild { position: relative; }
-  .hero-bild .platzhalter { aspect-ratio: auto; height: clamp(260px, 44vw, 600px); }
-  .hero-bild figcaption { margin-top: .4rem; }
-  .hero-formen { position: absolute; right: clamp(1rem, 5vw, 4rem); top: clamp(2.5rem, 6vw, 4rem); width: clamp(110px, 20vw, 280px); }
+  .hero-formen { position: absolute; right: clamp(1rem, 5vw, 4rem); top: clamp(-2rem, -2vw, -1rem); width: clamp(80px, 14vw, 200px); pointer-events: none; }
   .hero-formen .kk-form:nth-child(2) { width: 62%; margin: -8% 0 0 -38%; }
   .hero-text { padding-top: clamp(1.5rem, 4vw, 2.5rem); padding-bottom: clamp(3rem, 7vw, 5rem); }
   .hero-text .kk-headline { font-size: clamp(2.6rem, 8vw, 6.5rem); margin-top: clamp(3.5rem, 9vw, 8rem); display: inline-block; }
@@ -207,7 +265,26 @@ const statusLabel = { erledigt: 'erledigt', aktuell: 'aktuell', geplant: 'geplan
   .news h3 a:hover { color: var(--kk-p5); text-decoration: underline; }
   .mehr { margin-top: 1.5rem; font-weight: 700; }
   .ort { align-items: center; }
-  .ort-bild { aspect-ratio: 4 / 3; }
+  .ort :global(.ort-bild img), .ort-bild.platzhalter { aspect-ratio: 4 / 3; object-fit: cover; }
+
+  /* Heute und morgen: zwei Bilder nebeneinander, Marke oben links */
+  .paar { display: grid; gap: 1.25rem; margin-top: clamp(2rem, 5vw, 3.5rem); }
+  @media (min-width: 960px) { .paar { grid-template-columns: 16rem 1fr; align-items: start; } }
+  .paar-text h3 { color: var(--kk-p1); }
+  .paar-bilder { display: grid; gap: 1rem; }
+  @media (min-width: 640px) { .paar-bilder { grid-template-columns: 1fr 1fr; } }
+  .paar-bild { position: relative; }
+  .paar-bild :global(img) { aspect-ratio: 1 / 1; object-fit: cover; }
+  .paar-marke {
+    position: absolute; z-index: 1; left: 0; top: 0; pointer-events: none;
+    font-weight: 800; font-size: .75rem; text-transform: uppercase; letter-spacing: .06em;
+    padding: .35em .7em; background: #fff; color: var(--kk-k2);
+  }
+  .paar-marke--morgen { background: var(--kk-p1); color: #000; }
+
+  /* Slider dürfen rechts aus dem Raster laufen, damit sichtbar ist, dass es weitergeht */
+  .slider-rand { padding-right: 0; margin-top: 2rem; }
+  @media (min-width: 1200px) { .slider-rand { padding-right: clamp(1rem, 4vw, 2.5rem); } }
 
   /* Zeitplan: Balken in P2 */
   .zeitleiste { list-style: none; margin: 2.5rem 0 0; padding: 0; border-left: 6px solid var(--kk-p2); }

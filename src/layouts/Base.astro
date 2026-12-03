@@ -2,6 +2,7 @@
 import '../styles/kletterkraftwerk.css';
 import '../styles/global.css';
 import { loadData } from '../lib/data.js';
+import Lightbox from '../components/Lightbox.astro';
 
 const { title, description } = Astro.props;
 const cfg = loadData('einstellungen');
@@ -10,6 +11,7 @@ const desc = description ?? cfg.untertitel;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const nav = [
   ['/#projekt', 'Projekt'],
+  ['/planung/', 'Planung'],
   ['/#zeitplan', 'Zeitplan'],
   ['/news/', 'Neuigkeiten'],
   ['/unterlagen/', 'Unterlagen'],
@@ -31,6 +33,7 @@ const nav = [
   <meta property="og:type" content="website" />
   <meta property="og:url" content={canonical} />
   <meta property="og:locale" content="de_DE" />
+  <meta property="og:image" content={new URL('/images/visualisierungen/44_visualisierung_grosse-halle_kletterhalle-800.webp', Astro.site)} />
   <meta name="theme-color" content="#ef7c00" />
 </head>
 <body>
@@ -51,6 +54,7 @@ const nav = [
   </header>
 
   <main id="inhalt"><slot /></main>
+  <Lightbox />
 
   <footer class="fuss">
     <div class="wrap fuss-inner">

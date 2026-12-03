@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import Galerie from '../components/Galerie.astro';
+import Slider from '../components/Slider.astro';
+import { loadData, nachweis } from '../lib/data.js';
+
+const cfg = loadData('einstellungen');
+const { planung = [] } = loadData('bilder');
+const id = (t) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const istPlan = (g) => g.bilder?.every((b) => b.art === 'plan');
+// Haben alle Bilder einer Gruppe denselben Nachweis, steht er einmal unter der Gruppe, sonst unter jedem Bild
+const nachweise = (g) => [...new Set((g.bilder ?? []).map((b) => nachweis(b)).filter(Boolean))];
+---
+<Base title="Planung" description="Visualisierungen, Pläne und Fotos zum Vereinszentrum im Bahnkraftwerk am Gleisdreieck.">
+  <section class="kopfbereich">
+    <div class="wrap">
+      <p class="kicker">Planung</p>
+      <h1 class="kk-schraeg">Pläne und Bilder</h1>
+      <p class="lead">Hier findest du alle Visualisierungen, Pläne und Fotos aus der Broschüre von Libero Architekten. Ein Klick vergrößert jedes Bild.</p>
+      <p><span class="entwurf">{cfg.planungsstand}</span></p>
+      <nav class="sprung" aria-label="Bereiche dieser Seite">
+        <ul>{planung.map((g) => <li><a href={`#${id(g.titel)}`}>{g.titel}</a></li>)}</ul>
+      </nav>
+    </div>
+  </section>
+
+  {planung.map((g, i) => (
+    <section id={id(g.titel)} class={i % 2 === 0 ? 'section-flaeche' : ''} aria-labelledby={`${id(g.titel)}-titel`}>
+      <div class="wrap">
+        <h2 id={`${id(g.titel)}-titel`} class="kk-schraeg">{g.titel}</h2>
+        {g.text && <p class="lead">{g.text}</p>}
+        {i === 0
+          ? <div class="erste"><Slider bilder={g.bilder} label={g.titel} variant="karten" gruppe={id(g.titel)} /></div>
+          : <Galerie bilder={g.bilder} gruppe={id(g.titel)} variant={istPlan(g) ? 'plan' : 'foto'} einzelnachweis={nachweise(g).length > 1} />}
+        {nachweise(g).length === 1 && <p class="hinweis gruppe-nachweis">{nachweise(g)[0]}</p>}
+      </div>
+    </section>
+  ))}
+</Base>
+
+<style>
+  .kopfbereich { padding-bottom: clamp(2rem, 5vw, 3rem); }
+  .sprung ul { list-style: none; margin: 2rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+  .sprung a {
+    display: inline-block; padding: .5em 1em; background: var(--kk-flaeche); color: var(--kk-text);
+    font-weight: 800; text-transform: uppercase; font-size: .8rem; letter-spacing: .03em; text-decoration: none;
+    border-left: 6px solid var(--kk-p2);
+  }
+  .sprung a:hover { background: var(--kk-p1); color: #000; }
+  h2 { font-size: clamp(1.8rem, 4vw, 3rem); }
+  .lead { margin-bottom: 2rem; }
+  .erste :global(.slide) { width: min(88%, 36rem); }
+  .erste :global(.slide img) { aspect-ratio: 1 / 1; }
+  .gruppe-nachweis { margin-top: 1.25rem; }
+</style>

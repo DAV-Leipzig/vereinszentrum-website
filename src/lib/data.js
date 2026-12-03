@@ -28,3 +28,31 @@ export function getNews() {
     .filter((n) => !n.entwurf)
     .sort((a, b) => new Date(b.datum) - new Date(a.datum));
 }
+
+// ---------- Bilder ----------
+const publicDir = path.resolve('public');
+
+const standardNachweis = {
+  visualisierung: 'Libero Architekten · Planungsstand, Änderungen vorbehalten',
+  plan: 'Libero Architekten · Planungsstand, Änderungen vorbehalten',
+  foto: 'Foto: Jens Stöbe',
+  drohne: 'Foto: DAV Leipzig',
+};
+
+// Bildnachweis unter einem Bild: eigener Text oder Standard nach „art“
+export function nachweis(b = {}) {
+  if (b.nachweis != null && b.nachweis !== '') return b.nachweis;
+  return standardNachweis[b.art] ?? '';
+}
+
+// Kleine Fassung (…-800.webp), falls vorhanden; sonst das Bild selbst
+export function kleineFassung(src = '') {
+  const klein = src.replace(/\.(\w+)$/, '-800.$1');
+  return klein !== src && fs.existsSync(path.join(publicDir, klein)) ? klein : src;
+}
+
+// srcset aus kleiner und großer Fassung (nur wenn beide existieren)
+export function srcset(src = '') {
+  const klein = kleineFassung(src);
+  return klein === src ? undefined : `${klein} 800w, ${src} 1800w`;
+}

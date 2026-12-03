@@ -125,6 +125,53 @@ content:
           - { name: wert, label: Wert, type: string, required: true }
           - { name: label, label: Beschriftung, type: string, required: true }
 
+  - name: bilder
+    label: Bilder und Pläne
+    type: file
+    path: src/data/bilder.yml
+    fields:
+      - name: hero
+        label: Slider oben auf der Startseite
+        type: object
+        list: true
+        fields: &bildfelder
+          - { name: bild, label: Bild, type: image, required: true, options: { media: bilder } }
+          - { name: alt, label: Bildbeschreibung (Alternativtext), type: string, required: true }
+          - { name: titel, label: Bildunterschrift, type: string }
+          - name: art
+            label: Art (bestimmt den Bildnachweis)
+            type: select
+            required: true
+            options:
+              values: [visualisierung, plan, foto, drohne]
+          - { name: nachweis, label: Eigener Bildnachweis (optional), type: string }
+      - name: heute_morgen
+        label: Heute und morgen (Startseite)
+        type: object
+        list: true
+        fields:
+          - { name: titel, label: Titel, type: string, required: true }
+          - { name: text, label: Text, type: text }
+          - { name: heute, label: Bild heute, type: object, fields: *bildfelder }
+          - { name: morgen, label: Bild Entwurf, type: object, fields: *bildfelder }
+      - name: rundgang
+        label: Rundgang (Startseite)
+        type: object
+        list: true
+        fields: *bildfelder
+      - name: ort
+        label: Bild „Ort und Denkmal“
+        type: object
+        fields: *bildfelder
+      - name: planung
+        label: Seite „Planung“ (Bildgruppen)
+        type: object
+        list: true
+        fields:
+          - { name: titel, label: Titel, type: string, required: true }
+          - { name: text, label: Text, type: text }
+          - { name: bilder, label: Bilder, type: object, list: true, fields: *bildfelder }
+
   - name: einstellungen
     label: Einstellungen
     type: file

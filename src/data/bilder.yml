@@ -1,0 +1,168 @@
+# Bilder der Projektseite (gepflegt über Pages CMS → „Bilder und Pläne“).
+# art bestimmt den Bildnachweis unter dem Bild:
+#   visualisierung / plan → „Libero Architekten · Planungsstand, Änderungen vorbehalten“
+#   foto                  → „Foto: Jens Stöbe“
+#   drohne                → „Foto: DAV Leipzig“ (Drohnenaufnahmen)
+# Ein eigener Text in „nachweis“ ersetzt den Standard.
+
+# Großer Slider oben auf der Startseite
+hero:
+  - bild: /images/visualisierungen/44_visualisierung_grosse-halle_kletterhalle.webp
+    alt: Visualisierung der Großen Halle als Kletterhalle mit hohen grünen und roten Kletterwänden unter dem historischen Dachtragwerk
+    titel: Die Große Halle als Kletterhalle
+    art: visualisierung
+  - bild: /images/visualisierungen/42_visualisierung_aussenbereich.webp
+    alt: Visualisierung des Außenbereichs mit Kletterturm vor der Ziegelfassade des Bahnkraftwerks
+    titel: Außenbereich mit Kletterturm
+    art: visualisierung
+  - bild: /images/visualisierungen/43_visualisierung_eingang.webp
+    alt: Visualisierung des Eingangsbereichs mit Tresen, Ziegelwänden und großen Fenstern
+    titel: Der neue Eingang
+    art: visualisierung
+  - bild: /images/visualisierungen/45_visualisierung_kathedrale_veranstaltungssaal.webp
+    alt: Visualisierung der Kathedrale als Veranstaltungssaal mit Bestuhlung und Empore
+    titel: Die Kathedrale als Saal für Vorträge und Versammlungen
+    art: visualisierung
+  - bild: /images/fotos/01_bahnkraftwerk_aussenansicht_deckblatt.webp
+    alt: Das Bahnkraftwerk heute, Ziegelbau mit großen Rundbogenfenstern im Abendlicht
+    titel: Das Bahnkraftwerk heute
+    art: foto
+
+# Gegenüberstellung „Heute und morgen“ auf der Startseite
+heute_morgen:
+  - titel: Große Halle
+    text: Die stützenfreie Halle mit Oberlichtern bietet die Höhe, die Seilklettern braucht.
+    heute:
+      bild: /images/fotos/25_grosse-halle_blick-aus-sueden.webp
+      alt: Die Große Halle heute, leer, mit Graffiti und Oberlichtern im Dach
+      art: foto
+    morgen:
+      bild: /images/visualisierungen/44_visualisierung_grosse-halle_kletterhalle.webp
+      alt: Visualisierung der Großen Halle mit Kletterwänden
+      art: visualisierung
+  - titel: Kathedrale
+    text: Die Halle mit Empore und Holzdach wird zum Saal für Vorträge, Kurse und Versammlungen.
+    heute:
+      bild: /images/fotos/27_kathedrale_blick-von-empore.webp
+      alt: Die Kathedrale heute, Blick von der Empore auf Fenster und Graffiti
+      art: foto
+    morgen:
+      bild: /images/visualisierungen/45_visualisierung_kathedrale_veranstaltungssaal.webp
+      alt: Visualisierung der Kathedrale als Veranstaltungssaal
+      art: visualisierung
+
+# Rundgang durch das Gebäude (Startseite, Slider)
+rundgang:
+  - bild: /images/fotos/18_kathedrale-ghi_innenraum.webp
+    alt: Innenraum der Kathedrale mit Holzdach, Oberlicht und Rundbogenfenstern
+    titel: Kathedrale (GHI)
+    art: foto
+  - bild: /images/fotos/19_grosse-halle-cd_innenraum.webp
+    alt: Innenraum der Großen Halle mit Stahlfachwerk
+    titel: Große Halle (CD)
+    art: foto
+  - bild: /images/fotos/20_kohlebunker-turm-ab_aussenansicht.webp
+    alt: Kohlebunker mit Turm von außen
+    titel: Kohlebunker mit Turm (AB)
+    art: foto
+  - bild: /images/fotos/29_kohlebunker_blick-aus-norden.webp
+    alt: Langer Innenraum des Kohlebunkers mit Stahlträgern
+    titel: Kohlebunker, Blick aus Norden
+    art: foto
+  - bild: /images/fotos/21_hydraulikhalle-ef_aussenansicht.webp
+    alt: Hydraulikhalle von außen mit Graffiti
+    titel: Hydraulikhalle (EF)
+    art: foto
+  - bild: /images/fotos/28_anbau-kathedrale_obergeschoss.webp
+    alt: Langer Raum im Obergeschoss mit Holzdecke und Ziegelwänden
+    titel: Anbau Kathedrale, Obergeschoss
+    art: foto
+  - bild: /images/fotos/20_kohlebunker-turm-ab_dachstuhl.webp
+    alt: Hölzerner Dachstuhl des Kohlebunkers
+    titel: Kohlebunker, Dachstuhl
+    art: foto
+  - bild: /images/fotos/17_verwaltung-j_treppenhaus.webp
+    alt: Flur im Verwaltungsbau mit freiliegender Bewehrung
+    titel: Verwaltung (J)
+    art: foto
+
+# Ort und Denkmal (Startseite)
+ort:
+  bild: /images/fotos/02_bahnkraftwerk_luftbild.webp
+  alt: Luftbild des Bahnkraftwerks zwischen Bäumen und Gleisen am Gleisdreieck
+  titel: Das Bahnkraftwerk am Gleisdreieck von oben
+  art: drohne
+
+# Seite „Planung“: Bildgruppen in dieser Reihenfolge
+planung:
+  - titel: Visualisierungen
+    text: So könnte das Vereinszentrum aussehen. Die Bilder zeigen den Vorentwurf von Libero Architekten.
+    bilder:
+      - { bild: /images/visualisierungen/44_visualisierung_grosse-halle_kletterhalle.webp, alt: "Visualisierung der Großen Halle als Kletterhalle", titel: "Große Halle als Kletterhalle", art: visualisierung }
+      - { bild: /images/visualisierungen/42_visualisierung_aussenbereich.webp, alt: "Visualisierung des Außenbereichs mit Kletterturm", titel: "Außenbereich", art: visualisierung }
+      - { bild: /images/visualisierungen/43_visualisierung_eingang.webp, alt: "Visualisierung des Eingangsbereichs", titel: "Eingang", art: visualisierung }
+      - { bild: /images/visualisierungen/45_visualisierung_kathedrale_veranstaltungssaal.webp, alt: "Visualisierung der Kathedrale als Veranstaltungssaal", titel: "Kathedrale als Veranstaltungssaal", art: visualisierung }
+  - titel: Vorentwurf
+    text: Lageplan, Grundrisse, Schnitte und Ansichten des Vorentwurfs. Rot markiert sind neue Bauteile.
+    bilder:
+      - { bild: /images/plaene/30_vorentwurf_lageplan.webp, alt: "Lageplan des Vorentwurfs", titel: "Lageplan", art: plan }
+      - { bild: /images/plaene/31_vorentwurf_grundriss_kellergeschoss.webp, alt: "Grundriss Kellergeschoss im Vorentwurf", titel: "Grundriss Kellergeschoss", art: plan }
+      - { bild: /images/plaene/32_vorentwurf_grundriss_erdgeschoss.webp, alt: "Grundriss Erdgeschoss im Vorentwurf", titel: "Grundriss Erdgeschoss", art: plan }
+      - { bild: /images/plaene/33_vorentwurf_grundriss_1-obergeschoss.webp, alt: "Grundriss 1. Obergeschoss im Vorentwurf", titel: "Grundriss 1. Obergeschoss", art: plan }
+      - { bild: /images/plaene/34_vorentwurf_grundriss_2-obergeschoss.webp, alt: "Grundriss 2. Obergeschoss im Vorentwurf", titel: "Grundriss 2. Obergeschoss", art: plan }
+      - { bild: /images/plaene/35_vorentwurf_schnitt_a-a.webp, alt: "Schnitt A-A im Vorentwurf", titel: "Schnitt A-A", art: plan }
+      - { bild: /images/plaene/36_vorentwurf_schnitt_b-b.webp, alt: "Schnitt B-B im Vorentwurf", titel: "Schnitt B-B", art: plan }
+      - { bild: /images/plaene/37_vorentwurf_schnitt_c-c.webp, alt: "Schnitt C-C im Vorentwurf", titel: "Schnitt C-C", art: plan }
+      - { bild: /images/plaene/38_vorentwurf_ansicht_nord.webp, alt: "Ansicht Nord im Vorentwurf", titel: "Ansicht Nord", art: plan }
+      - { bild: /images/plaene/39_vorentwurf_ansicht_ost.webp, alt: "Ansicht Ost im Vorentwurf", titel: "Ansicht Ost", art: plan }
+      - { bild: /images/plaene/40_vorentwurf_ansicht_sued.webp, alt: "Ansicht Süd im Vorentwurf", titel: "Ansicht Süd", art: plan }
+      - { bild: /images/plaene/41_vorentwurf_ansicht_west.webp, alt: "Ansicht West im Vorentwurf", titel: "Ansicht West", art: plan }
+  - titel: Das Gebäude heute
+    text: So sieht das Bahnkraftwerk heute aus. Die Buchstaben bezeichnen die Gebäudeteile in den Plänen.
+    bilder:
+      - { bild: /images/fotos/01_bahnkraftwerk_aussenansicht_deckblatt.webp, alt: "Außenansicht des Bahnkraftwerks", titel: "Außenansicht", art: foto }
+      - { bild: /images/fotos/02_bahnkraftwerk_luftbild.webp, alt: "Luftbild des Bahnkraftwerks", titel: "Luftbild", art: drohne }
+      - { bild: /images/fotos/25_grosse-halle_blick-aus-sueden.webp, alt: "Große Halle von Süden", titel: "Große Halle, Blick aus Süden", art: foto }
+      - { bild: /images/fotos/19_grosse-halle-cd_innenraum.webp, alt: "Große Halle innen", titel: "Große Halle (CD)", art: foto }
+      - { bild: /images/fotos/19_grosse-halle-cd_dach_oberlichter.webp, alt: "Dach der Großen Halle mit Oberlichtern", titel: "Große Halle, Dach mit Oberlichtern", art: foto }
+      - { bild: /images/fotos/27_kathedrale_blick-von-empore.webp, alt: "Kathedrale von der Empore", titel: "Kathedrale, Blick von der Empore", art: foto }
+      - { bild: /images/fotos/26_kathedrale_blick-aus-norden.webp, alt: "Kathedrale von Norden", titel: "Kathedrale, Blick aus Norden", art: foto }
+      - { bild: /images/fotos/18_kathedrale-ghi_aussenansicht.webp, alt: "Giebelfassade der Kathedrale", titel: "Kathedrale (GHI), außen", art: foto }
+      - { bild: /images/fotos/18_kathedrale-ghi_innenraum.webp, alt: "Kathedrale innen", titel: "Kathedrale (GHI), innen", art: foto }
+      - { bild: /images/fotos/28_anbau-kathedrale_obergeschoss.webp, alt: "Obergeschoss im Anbau der Kathedrale", titel: "Anbau Kathedrale, Obergeschoss", art: foto }
+      - { bild: /images/fotos/20_kohlebunker-turm-ab_aussenansicht.webp, alt: "Kohlebunker mit Turm von außen", titel: "Kohlebunker mit Turm (AB)", art: foto }
+      - { bild: /images/fotos/29_kohlebunker_blick-aus-norden.webp, alt: "Kohlebunker innen", titel: "Kohlebunker, Blick aus Norden", art: foto }
+      - { bild: /images/fotos/20_kohlebunker-turm-ab_dachstuhl.webp, alt: "Dachstuhl des Kohlebunkers", titel: "Kohlebunker, Dachstuhl", art: foto }
+      - { bild: /images/fotos/21_hydraulikhalle-ef_aussenansicht.webp, alt: "Hydraulikhalle von außen", titel: "Hydraulikhalle (EF), außen", art: foto }
+      - { bild: /images/fotos/21_hydraulikhalle-ef_innenraum.webp, alt: "Hydraulikhalle innen", titel: "Hydraulikhalle (EF), innen", art: foto }
+      - { bild: /images/fotos/17_verwaltung-j_innenraum_draufsicht.webp, alt: "Entkernte Geschosse im Verwaltungsbau von oben", titel: "Verwaltung (J), Draufsicht", art: foto }
+      - { bild: /images/fotos/17_verwaltung-j_treppenhaus.webp, alt: "Flur im Verwaltungsbau", titel: "Verwaltung (J), Flur", art: foto }
+      - { bild: /images/fotos/22_anbau-sued-l_aussenansicht.webp, alt: "Anbau Süd von außen", titel: "Anbau Süd (L), außen", art: foto }
+      - { bild: /images/fotos/22_anbau-sued-l_innenraum.webp, alt: "Gang im Anbau Süd", titel: "Anbau Süd (L), innen", art: foto }
+      - { bild: /images/fotos/23_anbau-nord-k_aussenansicht.webp, alt: "Anbau Nord von außen", titel: "Anbau Nord (K)", art: foto }
+      - { bild: /images/fotos/23_trafohaus-m_aussenansicht.webp, alt: "Trafohaus von außen", titel: "Trafohaus (M)", art: foto }
+  - titel: Bestand und Gebäudeteile
+    text: Wie das Bahnkraftwerk heute aufgebaut ist, mit Kennwerten zu jedem Gebäudeteil.
+    bilder:
+      - { bild: /images/plaene/03_lageplan_umgebung_bestand-und-zukunft.webp, alt: "Lageplan der Umgebung heute und in Zukunft", titel: "Lage in der Umgebung", art: plan }
+      - { bild: /images/plaene/04_isometrie_suedwest.webp, alt: "Isometrie des Gebäudekomplexes von Südwesten", titel: "Isometrie von Südwesten", art: plan }
+      - { bild: /images/plaene/24_flaechenauswertung.webp, alt: "Tabelle der Flächen je Gebäudeteil", titel: "Flächenauswertung", art: plan }
+      - { bild: /images/plaene/17_gebaeudeteil_verwaltung-j.webp, alt: "Datenblatt Gebäudeteil Verwaltung J", titel: "Verwaltung (J)", art: plan }
+      - { bild: /images/plaene/18_gebaeudeteil_kathedrale-ghi.webp, alt: "Datenblatt Gebäudeteil Kathedrale GHI", titel: "Kathedrale (GHI)", art: plan }
+      - { bild: /images/plaene/19_gebaeudeteil_grosse-halle-cd.webp, alt: "Datenblatt Gebäudeteil Große Halle CD", titel: "Große Halle (CD)", art: plan }
+      - { bild: /images/plaene/20_gebaeudeteil_kohlebunker-turm-ab.webp, alt: "Datenblatt Gebäudeteil Kohlebunker mit Turm AB", titel: "Kohlebunker mit Turm (AB)", art: plan }
+      - { bild: /images/plaene/21_gebaeudeteil_hydraulikhalle-ef.webp, alt: "Datenblatt Gebäudeteil Hydraulikhalle EF", titel: "Hydraulikhalle (EF)", art: plan }
+      - { bild: /images/plaene/22_gebaeudeteil_anbau-sued-l.webp, alt: "Datenblatt Gebäudeteil Anbau Süd L", titel: "Anbau Süd (L)", art: plan }
+      - { bild: /images/plaene/23_gebaeudeteil_anbau-nord-k_trafohaus-m.webp, alt: "Datenblatt Gebäudeteile Anbau Nord K und Trafohaus M", titel: "Anbau Nord (K) und Trafohaus (M)", art: plan }
+      - { bild: /images/plaene/06_bestand_grundriss_erdgeschoss.webp, alt: "Bestandsgrundriss Erdgeschoss", titel: "Bestand Grundriss Erdgeschoss", art: plan }
+      - { bild: /images/plaene/05_bestand_grundriss_kellergeschoss.webp, alt: "Bestandsgrundriss Kellergeschoss", titel: "Bestand Grundriss Kellergeschoss", art: plan }
+      - { bild: /images/plaene/07_bestand_grundriss_1-obergeschoss.webp, alt: "Bestandsgrundriss 1. Obergeschoss", titel: "Bestand Grundriss 1. Obergeschoss", art: plan }
+      - { bild: /images/plaene/08_bestand_grundriss_2-obergeschoss.webp, alt: "Bestandsgrundriss 2. Obergeschoss", titel: "Bestand Grundriss 2. Obergeschoss", art: plan }
+      - { bild: /images/plaene/09_bestand_ansicht_nord.webp, alt: "Bestandsansicht Nord", titel: "Bestand Ansicht Nord", art: plan }
+      - { bild: /images/plaene/10_bestand_ansicht_ost.webp, alt: "Bestandsansicht Ost", titel: "Bestand Ansicht Ost", art: plan }
+      - { bild: /images/plaene/11_bestand_ansicht_sued.webp, alt: "Bestandsansicht Süd", titel: "Bestand Ansicht Süd", art: plan }
+      - { bild: /images/plaene/12_bestand_ansicht_west.webp, alt: "Bestandsansicht West", titel: "Bestand Ansicht West", art: plan }
+      - { bild: /images/plaene/13_bestand_schnitt_qs1.webp, alt: "Bestandsschnitt QS1", titel: "Bestand Schnitt QS1", art: plan }
+      - { bild: /images/plaene/14_bestand_schnitt_qs5.webp, alt: "Bestandsschnitt QS5", titel: "Bestand Schnitt QS5", art: plan }
+      - { bild: /images/plaene/15_bestand_schnitt_ls1.webp, alt: "Bestandsschnitt LS1", titel: "Bestand Schnitt LS1", art: plan }
+      - { bild: /images/plaene/16_bestand_schnitt_ls3.webp, alt: "Bestandsschnitt LS3", titel: "Bestand Schnitt LS3", art: plan }
