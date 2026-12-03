@@ -14,7 +14,7 @@ const nachweise = (g) => [...new Set((g.bilder ?? []).map((b) => nachweis(b)).fi
 <Base title="Planung" description="Visualisierungen, Pläne und Fotos zum Vereinszentrum im Bahnkraftwerk am Gleisdreieck.">
   <section class="kopfbereich">
     <div class="wrap">
-      <div class="kopf">
+      <div class="abschnitt-kopf">
         <div class="kopf-titel">
           <p class="kicker">Planung</p>
           <h1 class="kk-schraeg">Pläne und Bilder</h1>
@@ -31,7 +31,7 @@ const nachweise = (g) => [...new Set((g.bilder ?? []).map((b) => nachweis(b)).fi
   {planung.map((g, i) => (
     <section id={id(g.titel)} class={i % 2 === 0 ? 'section-flaeche' : ''} aria-labelledby={`${id(g.titel)}-titel`}>
       <div class="wrap">
-        <div class="kopf">
+        <div class="abschnitt-kopf">
           <div class="kopf-titel"><h2 id={`${id(g.titel)}-titel`} class="kk-schraeg">{g.titel}</h2></div>
           {g.text && <p class="lead">{g.text}</p>}
         </div>
@@ -54,7 +54,7 @@ const nachweise = (g) => [...new Set((g.bilder ?? []).map((b) => nachweis(b)).fi
   }
   .sprung a:hover { background: var(--kk-p1); color: #000; }
   h2 { font-size: clamp(1.8rem, 4vw, 3rem); }
-  .kopf { margin-bottom: 2rem; }
+  .abschnitt-kopf { margin-bottom: 2rem; }
   .erste :global(.slide) { width: min(88%, 36rem); }
   .erste :global(.slide img) { aspect-ratio: 1 / 1; }
   .gruppe-nachweis { margin-top: 1.25rem; }
