@@ -26,8 +26,8 @@ const statusLabel = { erledigt: 'erledigt', aktuell: 'aktuell', geplant: 'geplan
 ---
 <Base>
   <section class="hero" aria-label="Einstieg">
-    <div class="hero-bild">
-      <Slider bilder={bilder.hero ?? []} label="Visualisierungen und Fotos des Vereinszentrums" variant="hero" gruppe="hero" eager />
+    <div class="wrap hero-bild">
+      <Slider bilder={bilder.hero ?? []} label="Visualisierungen und Fotos des Vereinszentrums" variant="rahmen" gruppe="hero" eager />
       <div class="hero-formen" aria-hidden="true">
         <div class="kk-form kk-form--p1 kk-lage-9"></div>
         <div class="kk-form kk-form--p5 kk-lage-3"></div>
@@ -238,9 +238,13 @@ const statusLabel = { erledigt: 'erledigt', aktuell: 'aktuell', geplant: 'geplan
 
 <style>
   /* Hero: Slider, darüber eine Kette aus zwei Grundformen (P1, P5) */
-  .hero { padding: 0; }
+  .hero { padding: clamp(1.5rem, 4vw, 3rem) 0 0; }
   .hero-bild { position: relative; }
-  .hero-formen { position: absolute; right: clamp(1rem, 5vw, 4rem); top: clamp(-2rem, -2vw, -1rem); width: clamp(80px, 14vw, 200px); pointer-events: none; }
+  /* Formen ragen oben rechts aus dem Bildrahmen; auf dem Handy stehen sie rechts neben den Pfeilen */
+  .hero-formen { position: absolute; right: 0; top: clamp(-2.5rem, -3vw, -1.5rem); width: clamp(70px, 11vw, 150px); pointer-events: none; }
+  @media (max-width: 759px) {
+    .hero-formen { top: auto; bottom: -.5rem; right: clamp(1rem, 4vw, 2.5rem); width: 64px; }
+  }
   .hero-formen .kk-form:nth-child(2) { width: 62%; margin: -8% 0 0 -38%; }
   .hero-text { padding-top: clamp(1.5rem, 4vw, 2.5rem); padding-bottom: clamp(3rem, 7vw, 5rem); }
   .hero-text .kk-headline { font-size: clamp(2.6rem, 8vw, 6.5rem); margin-top: clamp(3.5rem, 9vw, 8rem); display: inline-block; }

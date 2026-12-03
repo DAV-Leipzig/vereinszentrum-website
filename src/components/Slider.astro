@@ -1,11 +1,17 @@
 ---
 // Horizontaler Bild-Slider. Funktioniert ohne JavaScript als wischbare Reihe (scroll-snap);
 // mit JavaScript kommen Pfeile, Zähler und Tastatursteuerung dazu.
-// variant: "hero" (ein Bild breit), "karten" (mehrere nebeneinander), "plan" (Pläne auf weißem Grund)
+// variant: "rahmen" (ein Bild in Inhaltsbreite, 3:2, auf dem Handy 4:5), "karten" (mehrere nebeneinander),
+// "plan" (Pläne auf weißem Grund). Mit `fokus` (z. B. "50% 30%") im Bild lässt sich der Ausschnitt steuern.
 import Bild from './Bild.astro';
 
 const { bilder = [], label, variant = 'karten', gruppe, eager = false } = Astro.props;
-const sizes = variant === 'hero' ? '100vw' : variant === 'plan' ? '(min-width: 900px) 70vw, 90vw' : '(min-width: 900px) 40vw, 85vw';
+const sizesNach = {
+  rahmen: '(min-width: 1200px) 1200px, 100vw',
+  plan: '(min-width: 900px) 70vw, 90vw',
+  karten: '(min-width: 900px) 40vw, 85vw',
+};
+const sizes = sizesNach[variant] ?? sizesNach.karten;
 ---
 {bilder.length > 0 && (
   <div class={`slider slider--${variant}`} role="region" aria-roledescription="Slider" aria-label={label}>

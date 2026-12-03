@@ -7,10 +7,10 @@
 
 # Großer Slider oben auf der Startseite
 hero:
-  - bild: /images/visualisierungen/44_visualisierung_grosse-halle_kletterhalle.webp
-    alt: Visualisierung der Großen Halle als Kletterhalle mit hohen grünen und roten Kletterwänden unter dem historischen Dachtragwerk
-    titel: Die Große Halle als Kletterhalle
-    art: visualisierung
+  - bild: /images/fotos/01_bahnkraftwerk_aussenansicht_deckblatt.webp
+    alt: Das Bahnkraftwerk heute, Ziegelbau mit großen Rundbogenfenstern im Abendlicht
+    titel: Das Bahnkraftwerk heute
+    art: foto
   - bild: /images/visualisierungen/42_visualisierung_aussenbereich.webp
     alt: Visualisierung des Außenbereichs mit Kletterturm vor der Ziegelfassade des Bahnkraftwerks
     titel: Außenbereich mit Kletterturm
@@ -19,14 +19,14 @@ hero:
     alt: Visualisierung des Eingangsbereichs mit Tresen, Ziegelwänden und großen Fenstern
     titel: Der neue Eingang
     art: visualisierung
+  - bild: /images/visualisierungen/44_visualisierung_grosse-halle_kletterhalle.webp
+    alt: Visualisierung der Großen Halle als Kletterhalle mit hohen grünen und roten Kletterwänden unter dem historischen Dachtragwerk
+    titel: Die Große Halle als Kletterhalle
+    art: visualisierung
   - bild: /images/visualisierungen/45_visualisierung_kathedrale_veranstaltungssaal.webp
     alt: Visualisierung der Kathedrale als Veranstaltungssaal mit Bestuhlung und Empore
     titel: Die Kathedrale als Saal für Vorträge und Versammlungen
     art: visualisierung
-  - bild: /images/fotos/01_bahnkraftwerk_aussenansicht_deckblatt.webp
-    alt: Das Bahnkraftwerk heute, Ziegelbau mit großen Rundbogenfenstern im Abendlicht
-    titel: Das Bahnkraftwerk heute
-    art: foto
 
 # Gegenüberstellung „Heute und morgen“ auf der Startseite
 heute_morgen:

@@ -56,3 +56,17 @@ export function srcset(src = '') {
   const klein = kleineFassung(src);
   return klein === src ? undefined : `${klein} 800w, ${src} 1800w`;
 }
+
+// Breite und Höhe eines Bildes aus public/ (für width/height-Attribute)
+const masseCache = new Map();
+export async function masse(src = '') {
+  if (!src) return undefined;
+  if (!masseCache.has(src)) {
+    const datei = path.join(publicDir, src);
+    if (!fs.existsSync(datei)) return undefined;
+    const { default: sharp } = await import('sharp');
+    const { width, height } = await sharp(datei).metadata();
+    masseCache.set(src, { width, height });
+  }
+  return masseCache.get(src);
+}
