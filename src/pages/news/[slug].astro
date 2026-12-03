@@ -12,7 +12,7 @@ const { Content } = n;
   <section>
     <article class="wrap prose">
       <p class="hinweis">{formatDate(n.datum, { day: 'numeric', month: 'long', year: 'numeric' })}</p>
-      <h1>{n.titel}</h1>
+      <h1 class="kk-schraeg">{n.titel}</h1>
       {n.bild && <img src={n.bild} alt={n.bild_alt ?? ''} class="bild" />}
       <Content />
       <p><a href="/news/">← Alle Neuigkeiten</a></p>
@@ -20,5 +20,5 @@ const { Content } = n;
   </section>
 </Base>
 <style>
-  .bild { border-radius: 6px; margin: 1rem 0 1.5rem; }
+  .bild { margin: 1rem 0 1.5rem; }
 </style>

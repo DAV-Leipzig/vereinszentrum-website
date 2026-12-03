@@ -34,6 +34,19 @@ Struktur:
 - `public/images`, `public/unterlagen` – Bilder und PDFs
 - `public/.htaccess` – HTTPS, Domain-Weiterleitung, Sicherheits-Header
 - `.pages.yml` – Felder der Redaktionsoberfläche
+- `src/styles/kletterkraftwerk.css` – Design-Tokens (Farben P1–P10/K1/K2, Montserrat, Grundform-Lagen 0–15)
+- `src/styles/global.css` – seitenweites Layout auf Basis der Tokens
+- `src/fonts` – Montserrat, selbst gehostet (OFL), keine Google-Fonts-Einbindung
+- `public/logo` – Wortmarke (Übergangs-Nachbau) und Sektionslogo
+
+## Gestaltung
+
+Corporate Design der DAV Kletter-/Boulderzentren (Style Guide 08/2024), Bezeichnung „DAV kletter vereins zentrum LEIPZIG“, Farbgruppe P2 Orange · P1 Gelb · P5 Blau mit K1/K2.
+
+- Nur Palettenfarben aus `kletterkraftwerk.css`, keine Verläufe, Schatten oder runden Ecken.
+- Headlines in Versalien im 10°-Rahmen (`kk-schraeg`), Grundformen nur über `kk-form kk-lage-0` … `kk-lage-15`.
+- Kein weißer Text auf Gelb oder Orange; Fließtext K2 auf Weiß.
+- `public/logo/wortmarke-INTERIM-P2.svg` ist ein Übergangs-Nachbau. Sobald das offizielle Logo-Paket des Bundesverbands vorliegt, ersetzen (internes Material nur mit Zustimmung ins öffentliche Repo).
 - `.github/workflows/deploy.yml` – automatischer Upload per FTPS
 
 ## Einrichtung (einmalig)
