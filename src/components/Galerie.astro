@@ -1,0 +1,9 @@
+---
+// Raster aus Vorschaubildern; Klick öffnet die Großansicht der Gruppe.
+import Bild from './Bild.astro';
+
+const { bilder = [], gruppe, variant = 'foto', einzelnachweis = false } = Astro.props;
+---
+<div class:list={['galerie', `galerie--${variant}`, { 'galerie--nachweis': einzelnachweis }]}>
+  {bilder.map((b) => <Bild b={b} gruppe={gruppe} klein />)}
+</div>

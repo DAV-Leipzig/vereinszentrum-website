@@ -1,0 +1,69 @@
+---
+// Großansicht für alle Bilder mit data-lightbox. Einmal im Layout eingebunden.
+// Blättern mit Pfeiltasten oder Knöpfen, schließen mit Esc, Klick auf den Hintergrund oder ×.
+---
+<dialog class="lightbox" aria-label="Bild in Großansicht">
+  <div class="lightbox-kopf">
+    <span class="lightbox-zaehler" aria-live="polite"></span>
+    <button type="button" class="lightbox-zu" aria-label="Großansicht schließen">×</button>
+  </div>
+  <figure class="lightbox-figur">
+    <img alt="" />
+    <figcaption>
+      <span class="bild-titel"></span>
+      <span class="bild-nachweis"></span>
+    </figcaption>
+  </figure>
+  <div class="lightbox-steuerung">
+    <button type="button" class="slider-pfeil" data-richtung="-1" aria-label="Vorheriges Bild">←</button>
+    <a class="lightbox-original" target="_blank" rel="noopener">Original öffnen</a>
+    <button type="button" class="slider-pfeil" data-richtung="1" aria-label="Nächstes Bild">→</button>
+  </div>
+</dialog>
+
+<script>
+  const dlg = document.querySelector<HTMLDialogElement>('dialog.lightbox');
+  if (dlg) {
+    const img = dlg.querySelector('img')!;
+    const titel = dlg.querySelector<HTMLElement>('.bild-titel')!;
+    const nachweis = dlg.querySelector<HTMLElement>('.bild-nachweis')!;
+    const zaehler = dlg.querySelector<HTMLElement>('.lightbox-zaehler')!;
+    const original = dlg.querySelector<HTMLAnchorElement>('.lightbox-original')!;
+    const [zurueck, weiter] = dlg.querySelectorAll<HTMLButtonElement>('.slider-pfeil');
+    let liste: HTMLElement[] = [];
+    let pos = 0;
+    let ausloeser: HTMLElement | null = null;
+
+    const zeige = (i: number) => {
+      pos = (i + liste.length) % liste.length;
+      const k = liste[pos];
+      img.src = k.dataset.gross!;
+      img.alt = k.querySelector('img')?.alt ?? '';
+      titel.textContent = k.dataset.titel ?? '';
+      nachweis.textContent = k.dataset.nachweis ?? '';
+      original.href = k.dataset.gross!;
+      zaehler.textContent = liste.length > 1 ? `${pos + 1} / ${liste.length}` : '';
+      zurueck.hidden = weiter.hidden = liste.length < 2;
+    };
+
+    document.addEventListener('click', (e) => {
+      const k = (e.target as HTMLElement).closest<HTMLElement>('[data-lightbox]');
+      if (!k) return;
+      // Doppelte Bilder einer Gruppe (z. B. im Slider und in der Galerie) nur einmal zählen
+      const alle = [...document.querySelectorAll<HTMLElement>(`[data-lightbox="${k.dataset.lightbox}"]`)];
+      liste = alle.filter((el, i) => alle.findIndex((x) => x.dataset.gross === el.dataset.gross) === i);
+      ausloeser = k;
+      zeige(liste.findIndex((el) => el.dataset.gross === k.dataset.gross));
+      dlg.showModal();
+    });
+    zurueck.addEventListener('click', () => zeige(pos - 1));
+    weiter.addEventListener('click', () => zeige(pos + 1));
+    dlg.querySelector('.lightbox-zu')!.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') zeige(pos + 1);
+      if (e.key === 'ArrowLeft') zeige(pos - 1);
+    });
+    dlg.addEventListener('close', () => { img.removeAttribute('src'); ausloeser?.focus(); });
+  }
+</script>

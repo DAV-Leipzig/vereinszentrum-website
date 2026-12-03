@@ -16,7 +16,7 @@
 Regeln:
 - Zahlen nur aus „Arbeitsstand_Kennzahlen_Vereinszentrum“ übernehmen.
 - Jede Planabbildung mit „Libero Architekten · Planungsstand, Änderungen vorbehalten“ beschriften.
-- Drohnenaufnahmen des Gebäudes **ohne** Fotografen-Nennung verwenden.
+- Bildnachweis: Pläne und Visualisierungen „Libero Architekten“, Fotos vom Boden „Foto: Jens Stöbe“, Drohnenaufnahmen „Foto: DAV Leipzig“. Wird über das Feld „Art“ in `src/data/bilder.yml` automatisch gesetzt.
 - Bilder vor dem Hochladen auf max. 2000 px Breite verkleinern (JPG/WebP).
 - Das Repository ist öffentlich: Entwürfe sind im Code einsehbar. Nichts Vertrauliches eintragen.
 

@@ -1,0 +1,25 @@
+---
+// Ein Bild mit Beschriftung und Bildnachweis. Mit `gruppe` öffnet ein Klick die Großansicht;
+// alle Bilder derselben Gruppe lassen sich dort durchblättern.
+import { nachweis, kleineFassung, srcset } from '../lib/data.js';
+
+const { b, gruppe, sizes = '(min-width: 1200px) 1200px, 100vw', klein = false, eager = false, beschriftung = true, class: cls = '' } = Astro.props;
+const text = nachweis(b);
+const src = klein ? kleineFassung(b.bild) : b.bild;
+---
+<figure class:list={['bild', cls]}>
+  {gruppe ? (
+    <button type="button" class="bild-knopf" data-lightbox={gruppe} data-gross={b.bild} data-titel={b.titel ?? ''} data-nachweis={text} aria-label={`${b.titel ?? b.alt} – groß anzeigen`}>
+      <img src={src} srcset={klein ? undefined : srcset(b.bild)} sizes={klein ? undefined : sizes} alt={b.alt ?? ''} loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined} />
+      <span class="bild-lupe" aria-hidden="true">+</span>
+    </button>
+  ) : (
+    <img src={src} srcset={klein ? undefined : srcset(b.bild)} sizes={klein ? undefined : sizes} alt={b.alt ?? ''} loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined} />
+  )}
+  {beschriftung && (b.titel || text) && (
+    <figcaption>
+      {b.titel && <span class="bild-titel">{b.titel}</span>}
+      {text && <span class="hinweis bild-nachweis">{text}</span>}
+    </figcaption>
+  )}
+</figure>

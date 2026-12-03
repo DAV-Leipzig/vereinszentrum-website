@@ -1,0 +1,66 @@
+---
+// Horizontaler Bild-Slider. Funktioniert ohne JavaScript als wischbare Reihe (scroll-snap);
+// mit JavaScript kommen Pfeile, Zähler und Tastatursteuerung dazu.
+// variant: "hero" (ein Bild breit), "karten" (mehrere nebeneinander), "plan" (Pläne auf weißem Grund)
+import Bild from './Bild.astro';
+
+const { bilder = [], label, variant = 'karten', gruppe, eager = false } = Astro.props;
+const sizes = variant === 'hero' ? '100vw' : variant === 'plan' ? '(min-width: 900px) 70vw, 90vw' : '(min-width: 900px) 40vw, 85vw';
+---
+{bilder.length > 0 && (
+  <div class={`slider slider--${variant}`} role="region" aria-roledescription="Slider" aria-label={label}>
+    <ul class="slider-spur" tabindex="0">
+      {bilder.map((b, i) => (
+        <li class="slide" aria-roledescription="Bild" aria-label={`${i + 1} von ${bilder.length}`}>
+          <Bild b={b} gruppe={gruppe} sizes={sizes} eager={eager && i === 0} />
+        </li>
+      ))}
+    </ul>
+    <div class="slider-steuerung" hidden>
+      <button type="button" class="slider-pfeil" data-richtung="-1" aria-label="Vorheriges Bild">←</button>
+      <span class="slider-zaehler" aria-live="polite"><span data-aktuell>1</span> / {bilder.length}</span>
+      <button type="button" class="slider-pfeil" data-richtung="1" aria-label="Nächstes Bild">→</button>
+    </div>
+  </div>
+)}
+
+<script>
+  document.querySelectorAll<HTMLElement>('.slider').forEach((slider) => {
+    const spur = slider.querySelector<HTMLElement>('.slider-spur')!;
+    const slides = [...spur.children] as HTMLElement[];
+    const steuerung = slider.querySelector<HTMLElement>('.slider-steuerung')!;
+    const aktuell = slider.querySelector<HTMLElement>('[data-aktuell]')!;
+    const [zurueck, weiter] = slider.querySelectorAll<HTMLButtonElement>('.slider-pfeil');
+    if (slides.length < 2) return;
+    steuerung.hidden = false;
+
+    // Index des Slides, dessen linke Kante am nächsten an der Spur-Kante liegt
+    const index = () => {
+      const links = spur.getBoundingClientRect().left;
+      let best = 0, dist = Infinity;
+      slides.forEach((s, i) => { const d = Math.abs(s.getBoundingClientRect().left - links); if (d < dist) { dist = d; best = i; } });
+      return best;
+    };
+    const amEnde = () => spur.scrollLeft + spur.clientWidth >= spur.scrollWidth - 4;
+    const update = () => {
+      const i = amEnde() ? slides.length - 1 : index();
+      aktuell.textContent = String(i + 1);
+      zurueck.disabled = spur.scrollLeft <= 4;
+      weiter.disabled = amEnde();
+    };
+    const gehe = (r: number) => {
+      const i = Math.max(0, Math.min(slides.length - 1, index() + r));
+      spur.scrollTo({ left: slides[i].offsetLeft - spur.offsetLeft, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    };
+    zurueck.addEventListener('click', () => gehe(-1));
+    weiter.addEventListener('click', () => gehe(1));
+    spur.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); gehe(1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); gehe(-1); }
+    });
+    let t: number | undefined;
+    spur.addEventListener('scroll', () => { clearTimeout(t); t = window.setTimeout(update, 60); }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+</script>
