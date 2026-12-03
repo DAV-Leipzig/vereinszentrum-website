@@ -110,7 +110,14 @@ content:
         list: true
         fields:
           - { name: frage, label: Frage, type: string, required: true }
-          - { name: antwort, label: Antwort, type: text, required: true }
+          - name: antwort
+            label: Antwort
+            type: text
+            required: true
+            description: >-
+              Leerzeile = neuer Absatz. Eine kurze Zeile mit ? oder : am Ende, direkt gefolgt
+              von Text, wird zur Zwischenüberschrift. Zeilen mit „- “ werden zur Aufzählung,
+              **Text** wird fett.
 
   - name: kennzahlen
     label: Kennzahlen

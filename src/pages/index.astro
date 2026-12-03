@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { loadData, getNews, formatDate } from '../lib/data.js';
+import { loadData, getNews, formatDate, textAlsHtml } from '../lib/data.js';
 import Slider from '../components/Slider.astro';
 import Bild from '../components/Bild.astro';
 
@@ -230,8 +230,8 @@ const statusLabel = { erledigt: 'erledigt', aktuell: 'aktuell', geplant: 'geplan
       <div class="faq">
         {fragen.map((f) => (
           <details>
-            <summary>{f.frage}</summary>
-            <p>{f.antwort}</p>
+            <summary><span>{f.frage}</span><span class="faq-zeichen" aria-hidden="true"></span></summary>
+            <div class="faq-antwort" set:html={textAlsHtml(f.antwort)} />
           </details>
         ))}
       </div>
@@ -336,13 +336,31 @@ const statusLabel = { erledigt: 'erledigt', aktuell: 'aktuell', geplant: 'geplan
 
   .mitmachen h3 { color: var(--kk-p1); }
 
-  /* Fragen ab Tablet in zwei Spalten über die ganze Breite */
-  .faq { margin-top: 2rem; display: grid; gap: .6rem clamp(1rem, 3vw, 2rem); align-items: start; }
-  @media (min-width: 900px) { .faq { grid-template-columns: 1fr 1fr; } }
-  .faq details { background: #fff; padding: 0 1.25rem; border-left: 6px solid var(--kk-p1); }
+  /* Fragen untereinander über die ganze Breite; Antworten mit Absätzen und Zwischenüberschriften */
+  .faq { margin-top: 2rem; display: grid; gap: .75rem; }
+  .faq details { background: #fff; border-left: 6px solid var(--kk-p1); }
   .faq details[open] { border-left-color: var(--kk-p2); }
-  .faq summary { cursor: pointer; font-weight: 800; padding: 1rem 0; }
-  .faq details p { margin: 0 0 1rem; }
+  .faq summary {
+    cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    font-weight: 800; font-size: 1.1rem; padding: 1.15rem clamp(1rem, 3vw, 2rem);
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary:hover { color: var(--kk-p5); }
+  /* Plus/Minus im gelben Feld, schräg wie die Knöpfe */
+  .faq-zeichen {
+    flex: 0 0 auto; width: 2.25rem; height: 2.25rem; position: relative; background: var(--kk-p1);
+    clip-path: polygon(0 10%, 100% 0, 100% 100%, 0 100%);
+  }
+  .faq-zeichen::before, .faq-zeichen::after { content: ''; position: absolute; left: 50%; top: 55%; width: 14px; height: 3px; background: #000; transform: translate(-50%, -50%); }
+  .faq-zeichen::after { transform: translate(-50%, -50%) rotate(90deg); }
+  .faq details[open] .faq-zeichen { background: var(--kk-p2); }
+  .faq details[open] .faq-zeichen::after { display: none; }
+  .faq-antwort { padding: 0 clamp(1rem, 3vw, 2rem) clamp(1rem, 2.5vw, 1.75rem); border-top: 1px solid #e6e5e1; padding-top: 1.25rem; }
+  .faq-antwort :global(h3) { font-size: 1rem; font-weight: 800; line-height: 1.35; margin: 1.25rem 0 .2rem; }
+  .faq-antwort :global(h3:first-child) { margin-top: 0; }
+  .faq-antwort :global(p) { margin: 0 0 .9rem; max-width: 95ch; }
+  .faq-antwort :global(p:last-child) { margin-bottom: 0; }
+  .faq-antwort :global(ul) { margin: 0 0 .9rem; padding-left: 1.2rem; }
 
   .newsletter { align-self: end; }
 </style>
