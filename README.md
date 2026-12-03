@@ -9,7 +9,7 @@
 ## Inhalte pflegen (Redaktion)
 
 1. Auf https://app.pagescms.org mit dem eigenen GitHub-Konto anmelden.
-2. Repository `DAV-Sektion-Leipzig/vereinszentrum-website` öffnen.
+2. Repository `DAV-Leipzig/vereinszentrum-website` öffnen.
 3. Neuigkeiten, Zeitplan, Unterlagen, FAQ, Kennzahlen oder Einstellungen bearbeiten und speichern.
 4. Nach etwa 1–2 Minuten ist die Änderung online.
 
