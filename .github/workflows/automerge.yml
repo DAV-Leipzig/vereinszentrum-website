@@ -40,8 +40,12 @@ jobs:
               --body "Automatisch übernommen nach erfolgreichem Build."
           fi
 
+      # Ohne --delete-branch: das versucht lokal auf main zu wechseln und scheitert im Runner.
       - name: Mergen
-        run: gh pr merge "$BRANCH" --merge --delete-branch
+        run: gh pr merge "$BRANCH" --merge
+
+      - name: Branch löschen
+        run: gh api -X DELETE "repos/${{ github.repository }}/git/refs/heads/$BRANCH" || true
 
       - name: Veröffentlichen anstoßen
         run: gh workflow run deploy.yml --ref main
