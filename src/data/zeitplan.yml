@@ -1,32 +1,45 @@
-# status: erledigt | aktuell | geplant
 meilensteine:
   - zeitraum: "2025"
     titel: Standortsuche
-    text: Die Sektion prüft mehrere Standorte in Leipzig für ein eigenes Vereinszentrum mit Kletterhalle.
+    text: >-
+      Die Sektion prüft mehrere Standorte in Leipzig für ein eigenes
+      Vereinszentrum mit Kletterhalle.
     status: erledigt
-  - zeitraum: "Herbst 2025"
+  - zeitraum: Oktober 2025
     titel: Erste Begehung am Gleisdreieck
-    text: Das ehemalige Bahnkraftwerk rückt in den Fokus. Gemeinsam mit der Stadt Leipzig wird das Objekt weiterverfolgt.
+    text: >-
+      Das ehemalige Bahnkraftwerk rückt in den Fokus. Gemeinsam mit der Stadt
+      Leipzig wird das Objekt weiterverfolgt.
     status: erledigt
-  - zeitraum: "Frühjahr 2026"
+  - zeitraum: Frühjahr 2026
     titel: Entscheidung für das Gleisdreieck
-    text: Der Vorstand konzentriert sich auf diesen Standort. Die Mitgliederversammlung im April 2026 wird informiert.
+    text: >-
+      Der Vorstand konzentriert sich auf diesen Standort. Die
+      Mitgliederversammlung im April 2026 wird informiert.
     status: erledigt
   - zeitraum: "2026"
     titel: Erbbaurecht und Vorplanung
-    text: Die Sektion sichert sich das Gebäude über ein Erbbaurecht. Libero Architekten erarbeiten die Planung.
+    text: >-
+      Die Sektion sichert sich das Gebäude über ein Erbbaurecht. Libero
+      Architekten erarbeiten die Planung.
     status: erledigt
-  - zeitraum: "7. Dezember 2026"
+  - zeitraum: 7. Dezember 2026
     titel: Außerordentliche Mitgliederversammlung
-    text: Die Mitglieder entscheiden, ob die Planung bis zur Genehmigungsplanung weitergeführt wird.
+    text: >-
+      Die Mitglieder entscheiden, ob die Planung bis zur Genehmigungsplanung
+      weitergeführt wird.
     status: aktuell
   - zeitraum: "2027"
     titel: Genehmigungsplanung und Förderanträge
-    text: Ausarbeitung bis zum Bauantrag, Abstimmung mit Denkmalschutz und Fördermittelgebern.
+    text: >-
+      Ausarbeitung bis zum Bauantrag, Abstimmung mit Denkmalschutz und
+      Fördermittelgebern.
     status: geplant
-  - zeitraum: "nach der Genehmigungsplanung"
+  - zeitraum: nach der Genehmigungsplanung
     titel: Bau- und Finanzierungsbeschluss
-    text: Auf Basis einer belastbaren Kostenberechnung entscheidet erneut die Mitgliederversammlung.
+    text: >-
+      Auf Basis einer belastbaren Kostenberechnung entscheidet erneut die
+      Mitgliederversammlung.
     status: geplant
   - zeitraum: "2030"
     titel: Eröffnung
