@@ -1,0 +1,47 @@
+# Übernimmt Änderungen von claude/*-Branches automatisch nach main und veröffentlicht sie.
+# Nur wenn der Build durchläuft. Voraussetzung: Settings → Actions → General →
+# "Read and write permissions" und "Allow GitHub Actions to create and approve pull requests".
+# Hinweis: Ein Merge mit GITHUB_TOKEN löst deploy.yml nicht aus, daher der explizite Start am Ende.
+name: Automatisch übernehmen
+
+on:
+  push:
+    branches: ['claude/**']
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: automerge-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  uebernehmen:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BRANCH: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build   # Probe-Build: schlägt er fehl, wird nichts übernommen
+
+      - name: Pull Request anlegen (falls noch keiner offen ist)
+        run: |
+          if [ -z "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')" ]; then
+            gh pr create --base main --head "$BRANCH" \
+              --title "$(git log -1 --format=%s)" \
+              --body "Automatisch übernommen nach erfolgreichem Build."
+          fi
+
+      - name: Mergen
+        run: gh pr merge "$BRANCH" --merge --delete-branch
+
+      - name: Veröffentlichen anstoßen
+        run: gh workflow run deploy.yml --ref main
