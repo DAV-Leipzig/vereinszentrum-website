@@ -103,14 +103,16 @@ main > section:first-child h1.kk-headline { font-size: clamp(2.6rem, 8vw, 6.5rem
 .slider--plan .slide { width: min(92%, 52rem); }
 .slider--plan .slide .bild-knopf { background: #fff; padding: clamp(.5rem, 2vw, 1.25rem); border: 1px solid #e6e5e1; }
 .slider--plan .slide img { aspect-ratio: 3 / 2; object-fit: contain; }
-.slider--hero .slider-spur { gap: 0; }
-.slider--hero .slide { width: 100%; }
-.slider--hero .slide img { height: clamp(300px, 56vw, 680px); object-fit: cover; }
-.slider--hero figcaption { max-width: var(--kk-max); margin-left: auto; margin-right: auto; padding: 0 clamp(1rem, 4vw, 2.5rem); }
+/* Rahmen: ein Bild in Inhaltsbreite, Format 3:2, Höhe auf den Bildschirm begrenzt */
+.slider--rahmen .slider-spur { gap: 0; }
+.slider--rahmen .slide { width: 100%; }
+.slider--rahmen .slide img { aspect-ratio: 3 / 2; max-height: min(72vh, 760px); object-fit: cover; }
+/* Auf dem Handy hochformatiger, damit die quadratischen Visualisierungen fast ganz sichtbar bleiben */
+@media (max-width: 639px) { .slider--rahmen .slide img { aspect-ratio: 4 / 5; max-height: 70vh; } }
+
 
 .slider-steuerung { display: flex; align-items: center; gap: 1rem; margin-top: 1rem; }
 .slider-steuerung[hidden] { display: none; }
-.slider--hero .slider-steuerung { max-width: var(--kk-max); margin: .75rem auto 0; padding: 0 clamp(1rem, 4vw, 2.5rem); }
 .slider-zaehler { font-weight: 800; font-variant-numeric: tabular-nums; min-width: 4ch; text-align: center; }
 .slider-pfeil {
   border: 0; cursor: pointer; font: inherit; font-weight: 900; font-size: 1.25rem; line-height: 1;
