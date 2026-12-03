@@ -8,7 +8,7 @@ const sortiert = [...dokumente].sort((a, b) => new Date(b.datum) - new Date(a.da
   <section>
     <div class="wrap prose">
       <p class="kicker">Unterlagen</p>
-      <h1>Dokumente zum Download</h1>
+      <h1 class="kk-schraeg">Dokumente zum Download</h1>
       <p>Präsentationen, Beschlüsse und Planstände. Alle Pläne sind Entwürfe und können sich ändern.</p>
       {sortiert.length === 0
         ? <p class="karte">Die ersten Unterlagen stellen wir nach der Mitgliederversammlung am 7. Dezember 2026 hier bereit.</p>

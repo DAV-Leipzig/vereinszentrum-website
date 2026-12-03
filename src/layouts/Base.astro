@@ -1,8 +1,5 @@
 ---
-import '@fontsource/fira-sans/400.css';
-import '@fontsource/fira-sans/400-italic.css';
-import '@fontsource/fira-sans/600.css';
-import '@fontsource/fira-sans-condensed/600.css';
+import '../styles/kletterkraftwerk.css';
 import '../styles/global.css';
 import { loadData } from '../lib/data.js';
 
@@ -34,15 +31,15 @@ const nav = [
   <meta property="og:type" content="website" />
   <meta property="og:url" content={canonical} />
   <meta property="og:locale" content="de_DE" />
-  <meta name="theme-color" content="#363b44" />
+  <meta name="theme-color" content="#ef7c00" />
 </head>
 <body>
   <a class="visually-hidden" href="#inhalt">Zum Inhalt springen</a>
   <header class="kopf">
     <div class="wrap kopf-inner">
-      <a href="/" class="marke">
-        <span class="marke-titel">Vereinszentrum Leipzig</span>
-        <span class="marke-sub">DAV Sektion Leipzig</span>
+      <a href="/" class="marke" aria-label="Startseite">
+        <!-- Übergangs-Nachbau der Wortmarke; durch das offizielle Logo-Paket des Bundesverbands ersetzen -->
+        <img src="/logo/wortmarke-INTERIM-P2.svg" alt="DAV kletter vereins zentrum Leipzig" width="1103" height="1120" />
       </a>
       <details class="menu">
         <summary>Menü</summary>
@@ -57,10 +54,13 @@ const nav = [
 
   <footer class="fuss">
     <div class="wrap fuss-inner">
+      <div class="fuss-sektion">
+        <p class="fuss-label">Ein Projekt der</p>
+        <a href="https://www.dav-leipzig.de" rel="noopener"><img src="/logo/dav-leipzig-logo-weiss.svg" alt="DAV Sektion Leipzig" width="241" height="150" /></a>
+      </div>
       <div>
-        <strong>Vereinszentrum Leipzig – Kletterkraftwerk</strong><br />
-        Ein Projekt der Sektion Leipzig des Deutschen Alpenvereins e. V.<br />
-        <span class="hinweis">{cfg.planungsstand}</span>
+        <p><strong>Kletterkraftwerk Leipzig</strong><br />Vereinszentrum der Sektion Leipzig des Deutschen Alpenvereins e. V.</p>
+        <p class="fuss-stand">{cfg.planungsstand}</p>
       </div>
       <ul>
         <li><a href="https://www.dav-leipzig.de" rel="noopener">dav-leipzig.de</a></li>
@@ -73,29 +73,37 @@ const nav = [
 </html>
 
 <style>
-  .kopf { position: sticky; top: 0; z-index: 10; background: var(--dunkel); color: var(--weiss); }
-  .kopf-inner { display: flex; align-items: center; justify-content: space-between; min-height: 4rem; }
-  .marke { color: var(--weiss); text-decoration: none; display: flex; flex-direction: column; line-height: 1.1; }
-  .marke-titel { font-family: var(--font-cond); font-weight: 600; font-size: 1.25rem; }
-  .marke-sub { font-size: .8rem; color: var(--linie); }
-  .menu summary { cursor: pointer; list-style: none; font-weight: 600; padding: .5rem 0; }
+  .kopf { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid #e6e5e1; }
+  .kopf-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 72px; }
+  /* Wortmarke ragt wie im Style Guide etwas aus dem Kopf heraus */
+  .marke { display: block; align-self: flex-start; margin: 8px 0 -40px; position: relative; z-index: 1; }
+  .marke img { width: clamp(84px, 10vw, 118px); height: auto; }
+  .menu summary {
+    cursor: pointer; list-style: none; font-weight: 800; text-transform: uppercase; letter-spacing: .03em;
+    padding: .55rem 1rem; background: var(--kk-p1); color: #000;
+  }
   .menu summary::-webkit-details-marker { display: none; }
   .menu ul { list-style: none; margin: 0; padding: 0; }
-  .menu a { color: var(--weiss); text-decoration: none; display: block; padding: .6rem 0; }
-  .menu a:hover { color: var(--akzent-hell); }
+  .menu a {
+    color: var(--kk-text); text-decoration: none; display: block; padding: .6rem 0;
+    font-weight: 800; text-transform: uppercase; font-size: .85rem; letter-spacing: .03em;
+  }
+  .menu a:hover { color: var(--kk-p5); }
   @media (max-width: 899px) {
-    .menu[open] nav { position: absolute; left: 0; right: 0; top: 4rem; background: var(--dunkel); padding: .5rem 1.25rem 1rem; border-top: 1px solid var(--grau); }
+    .menu[open] nav { position: absolute; left: 0; right: 0; top: 72px; background: #fff; padding: 2.5rem clamp(1rem, 4vw, 2.5rem) 1rem; border-bottom: 6px solid var(--kk-p2); }
   }
   @media (min-width: 900px) {
     .menu summary { display: none; }
     .menu nav { display: block !important; }
-    .menu ul { display: flex; gap: 1.6rem; }
+    .menu ul { display: flex; gap: clamp(.8rem, 2vw, 1.6rem); }
   }
-  .fuss { background: var(--text); color: var(--linie); padding: 2.5rem 0; font-size: .95rem; }
-  .fuss strong { color: var(--weiss); }
-  .fuss a { color: var(--weiss); }
-  .fuss-inner { display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between; }
-  .fuss ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .fuss { background: var(--kk-k2); color: #fff; padding: 3rem 0 2rem; font-size: .9rem; }
+  .fuss a { color: #fff; }
+  .fuss-inner { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); align-items: start; }
+  .fuss-label { font-weight: 800; text-transform: uppercase; letter-spacing: .05em; margin-bottom: .8rem; }
+  .fuss-sektion img { width: 150px; height: auto; }
+  .fuss-stand { font-size: .8rem; }
+  .fuss ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; }
 </style>
 
 <script>

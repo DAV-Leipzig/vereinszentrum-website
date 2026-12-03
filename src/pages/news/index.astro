@@ -7,7 +7,7 @@ const news = getNews();
   <section>
     <div class="wrap">
       <p class="kicker">Neuigkeiten</p>
-      <h1>Aktuelles aus dem Projekt</h1>
+      <h1 class="kk-schraeg">Aktuelles aus dem Projekt</h1>
       <div class="liste">
         {news.map((n) => (
           <article class="karte">
@@ -22,5 +22,7 @@ const news = getNews();
 </Base>
 <style>
   .liste { display: grid; gap: 1.25rem; max-width: 46rem; }
-  .liste h2 { font-size: 1.5rem; }
+  .liste h2 { font-size: 1.4rem; font-weight: 800; text-transform: none; line-height: 1.2; margin-bottom: .4em; }
+  .liste h2 a { color: var(--kk-text); text-decoration: none; }
+  .liste h2 a:hover { color: var(--kk-p5); text-decoration: underline; }
 </style>
