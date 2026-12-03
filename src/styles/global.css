@@ -153,12 +153,12 @@ main > section:first-child h1.kk-headline { font-size: clamp(2.6rem, 8vw, 6.5rem
    Fließtext darf etwas länger laufen; Abschnittsköpfe nutzen ab Tablet die ganze Breite:
    Kicker und Überschrift links, Einleitung rechts daneben (unten bündig). */
 p { max-width: 75ch; }
-.kopf { display: grid; gap: 0 clamp(2rem, 5vw, 4.5rem); }
-.kopf .lead { margin-top: 1.2rem; margin-bottom: 0; }
+.abschnitt-kopf { display: grid; gap: 0 clamp(2rem, 5vw, 4.5rem); }
+.abschnitt-kopf .lead { margin-top: 1.2rem; margin-bottom: 0; }
 @media (min-width: 900px) {
-  .kopf:has(> .lead) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; }
-  .kopf .lead { max-width: none; margin-top: 0; }
-  .kopf .kopf-titel h1, .kopf .kopf-titel h2 { margin-bottom: 0; }
+  .abschnitt-kopf:has(> .lead) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; }
+  .abschnitt-kopf .lead { max-width: none; margin-top: 0; }
+  .abschnitt-kopf .kopf-titel h1, .abschnitt-kopf .kopf-titel h2 { margin-bottom: 0; }
 }
 /* Zwei Textspalten, ausgerichtet am Raster der Karten darunter */
 .prose-spalten { max-width: none; }

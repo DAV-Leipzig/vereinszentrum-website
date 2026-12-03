@@ -83,7 +83,7 @@ const statusLabel = { erledigt: 'erledigt', aktuell: 'aktuell', geplant: 'geplan
   {(bilder.heute_morgen ?? []).length > 0 && (
     <section id="heute-morgen" class="section-dunkel" aria-labelledby="heute-morgen-titel">
       <div class="wrap">
-        <div class="kopf">
+        <div class="abschnitt-kopf">
           <div class="kopf-titel">
             <p class="kicker">Heute und morgen</p>
             <h2 id="heute-morgen-titel" class="kk-schraeg">Aus alten Hallen wird ein Vereinszentrum</h2>
@@ -129,7 +129,7 @@ const statusLabel = { erledigt: 'erledigt', aktuell: 'aktuell', geplant: 'geplan
   {(bilder.rundgang ?? []).length > 0 && (
     <section id="rundgang" aria-labelledby="rundgang-titel">
       <div class="wrap">
-        <div class="kopf">
+        <div class="abschnitt-kopf">
           <div class="kopf-titel">
             <p class="kicker">Rundgang</p>
             <h2 id="rundgang-titel" class="kk-schraeg">Das Bahnkraftwerk heute</h2>
@@ -146,7 +146,7 @@ const statusLabel = { erledigt: 'erledigt', aktuell: 'aktuell', geplant: 'geplan
   {vorentwurf.length > 0 && (
     <section id="plaene" class="section-flaeche" aria-labelledby="plaene-titel">
       <div class="wrap">
-        <div class="kopf">
+        <div class="abschnitt-kopf">
           <div class="kopf-titel">
             <p class="kicker">Planung</p>
             <h2 id="plaene-titel" class="kk-schraeg">Der Vorentwurf</h2>
@@ -165,7 +165,7 @@ const statusLabel = { erledigt: 'erledigt', aktuell: 'aktuell', geplant: 'geplan
 
   <section id="zeitplan">
     <div class="wrap">
-      <div class="kopf">
+      <div class="abschnitt-kopf">
         <div class="kopf-titel">
           <p class="kicker">Zeitplan</p>
           <h2 class="kk-schraeg">Wo das Projekt steht</h2>
