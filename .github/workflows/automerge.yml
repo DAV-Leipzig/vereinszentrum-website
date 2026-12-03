@@ -41,7 +41,7 @@ jobs:
           fi
 
       - name: Mergen
-        run: gh pr merge "$BRANCH" --squash --delete-branch
+        run: gh pr merge "$BRANCH" --merge --delete-branch
 
       - name: Veröffentlichen anstoßen
         run: gh workflow run deploy.yml --ref main
