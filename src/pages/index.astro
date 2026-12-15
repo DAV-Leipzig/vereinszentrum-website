@@ -209,6 +209,7 @@ const statusLabel = { erledigt: 'erledigt', aktuell: 'aktuell', geplant: 'geplan
         <div>
           <h3>Mitanpacken</h3>
           <p>Bei Arbeitseinsätzen am Gleisdreieck räumen wir gemeinsam auf und bereiten das Gebäude vor. Termine kündigen wir hier und im Newsletter an.</p>
+          {cfg.mitanpacken_url && <p><a class="btn" href={cfg.mitanpacken_url} target="_blank" rel="noopener">Unterstützen</a></p>}
         </div>
         <div>
           <h3>Spenden</h3>
