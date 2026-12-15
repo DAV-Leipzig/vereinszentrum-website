@@ -189,6 +189,7 @@ content:
       - { name: planungsstand, label: Hinweis Planungsstand (Fußzeile), type: string }
       - { name: kontakt_email, label: Kontakt-E-Mail, type: string }
       - { name: newsletter_url, label: Link zur Newsletter-Anmeldung, type: string }
+      - { name: mitanpacken_url, label: Link zur Umfrage Mitanpacken (Button „Unterstützen“), type: string }
       - name: spenden
         label: Spendenkonto
         type: object
