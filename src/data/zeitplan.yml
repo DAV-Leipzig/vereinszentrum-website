@@ -25,10 +25,8 @@ meilensteine:
     status: erledigt
   - zeitraum: 7. Dezember 2026
     titel: Außerordentliche Mitgliederversammlung
-    text: >-
-      Die Mitglieder entscheiden, ob die Planung bis zur Genehmigungsplanung
-      weitergeführt wird.
-    status: aktuell
+    text: Die Mitglieder haben der weiteren Planung zugestimmt.
+    status: erledigt
   - zeitraum: "2027"
     titel: Genehmigungsplanung und Förderanträge
     text: >-
