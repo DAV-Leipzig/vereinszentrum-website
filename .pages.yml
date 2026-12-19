@@ -75,6 +75,41 @@ content:
             options:
               values: [erledigt, aktuell, geplant]
 
+  - name: termine
+    label: Termine (Begehungen, Arbeitseinsätze)
+    type: file
+    path: src/data/termine.yml
+    fields:
+      - name: termine
+        label: Termine
+        description: >-
+          Auf der Startseite erscheint automatisch der nächste Termin, der noch nicht vorbei ist.
+          Vergangene Termine verschwinden von selbst und können später gelöscht werden.
+        type: object
+        list: true
+        fields:
+          - name: datum
+            label: Datum
+            type: date
+            required: true
+            options:
+              format: yyyy-MM-dd
+          - name: art
+            label: Art
+            type: select
+            required: true
+            options:
+              values: [Begehung, Arbeitseinsatz, Infoveranstaltung, Termin]
+          - { name: titel, label: Titel (optional, sonst die Art), type: string }
+          - { name: uhrzeit, label: Uhrzeit (z. B. „ab 10 Uhr“ oder „10–15 Uhr“), type: string }
+          - { name: ort, label: Ort, type: string }
+          - name: text
+            label: Kurztext
+            type: text
+            description: Leerzeile = neuer Absatz, **Text** wird fett.
+          - { name: link_url, label: Link (optional, z. B. Anmeldung), type: string }
+          - { name: link_text, label: Beschriftung des Links (Standard „Mehr erfahren“), type: string }
+
   - name: unterlagen
     label: Unterlagen
     type: file

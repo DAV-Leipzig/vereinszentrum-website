@@ -1,0 +1,96 @@
+---
+// Nächster Termin (Begehung, Arbeitseinsatz …) aus src/data/termine.yml, gepflegt über Pages CMS.
+// Beim Bauen fallen vergangene Termine weg. Weil die Seite statisch ist, prüft zusätzlich ein
+// kleines Skript im Browser das Datum: Ist der erste Termin vorbei, rückt der nächste nach.
+import { loadData, textAlsHtml } from '../lib/data.js';
+
+const tz = 'Europe/Berlin';
+const isoTag = (v) => (v instanceof Date ? v.toISOString() : String(v)).slice(0, 10);
+const heute = new Date().toLocaleDateString('sv-SE', { timeZone: tz });
+
+const termine = (loadData('termine').termine ?? [])
+  .filter((t) => t?.datum && isoTag(t.datum) >= heute)
+  .sort((a, b) => isoTag(a.datum).localeCompare(isoTag(b.datum)))
+  .map((t) => {
+    const d = new Date(`${isoTag(t.datum)}T12:00:00Z`);
+    const f = (opts) => d.toLocaleDateString('de-DE', { timeZone: tz, ...opts });
+    return {
+      ...t,
+      iso: isoTag(t.datum),
+      tag: f({ weekday: 'short' }).replace('.', ''),
+      zahl: f({ day: '2-digit' }),
+      monat: f({ month: 'short' }).replace('.', ''),
+      lang: f({ weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }),
+    };
+  });
+---
+{termine.length > 0 && (
+  <section id="termin" class="termin" aria-label="Nächster Termin">
+    {termine.map((t, i) => (
+      <div class="wrap termin-inner" data-termin={t.iso} hidden={i > 0}>
+        <div class="termin-datum kk-form kk-form--k2 kk-lage-3" aria-hidden="true">
+          <div class="kk-form-inhalt">
+            <span class="termin-tag">{t.tag}</span>
+            <span class="termin-zahl">{t.zahl}</span>
+            <span class="termin-monat">{t.monat}</span>
+          </div>
+        </div>
+        <div class="termin-text">
+          <p class="termin-kicker">Nächster Termin · {t.art}</p>
+          <h2 class="termin-titel">{t.titel || t.art}</h2>
+          <p class="termin-wann">
+            <time datetime={t.iso}>{t.lang}</time>
+            {t.uhrzeit && <> · {t.uhrzeit}</>}
+            {t.ort && <> · {t.ort}</>}
+          </p>
+          {t.text && <div class="termin-beschreibung" set:html={textAlsHtml(t.text)} />}
+        </div>
+        {t.link_url && (
+          <p class="termin-aktion">
+            <a class="btn btn-dunkel" href={t.link_url} {...(/^https?:/.test(t.link_url) ? { target: '_blank', rel: 'noopener' } : {})}>
+              {t.link_text || 'Mehr erfahren'}
+            </a>
+          </p>
+        )}
+      </div>
+    ))}
+  </section>
+)}
+
+<script>
+  // Vergangene Termine ausblenden, den nächsten zeigen; ohne Termin verschwindet das Band.
+  const band = document.getElementById('termin');
+  if (band) {
+    const heute = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' });
+    const alle = [...band.querySelectorAll<HTMLElement>('[data-termin]')];
+    const naechster = alle.find((el) => (el.dataset.termin ?? '') >= heute);
+    alle.forEach((el) => (el.hidden = el !== naechster));
+    if (!naechster) band.hidden = true;
+  }
+</script>
+
+<style>
+  /* Band in P1 (Gelb, schwarze Schrift), Datum in einer Grundform in K2 */
+  .termin { background: var(--kk-p1); color: #000; padding: clamp(1.75rem, 4vw, 2.75rem) 0; }
+  .termin[hidden] { display: none; }
+  .termin-inner { display: grid; grid-template-columns: auto 1fr; gap: clamp(1rem, 3vw, 2.5rem); align-items: center; }
+  .termin-inner[hidden] { display: none; }
+  @media (min-width: 900px) { .termin-inner { grid-template-columns: auto 1fr auto; } }
+
+  .termin-datum { width: clamp(6.5rem, 13vw, 9.5rem); align-self: start; }
+  .termin-datum .kk-form-inhalt { display: flex; flex-direction: column; align-items: center; line-height: 1; }
+  .termin-tag, .termin-monat { font-weight: 800; text-transform: uppercase; letter-spacing: .06em; font-size: clamp(.7rem, 1.3vw, .9rem); }
+  .termin-zahl { font-weight: 900; font-size: clamp(2.2rem, 5vw, 3.6rem); margin: .1em 0; }
+
+  .termin-kicker { font-weight: 800; text-transform: uppercase; letter-spacing: .06em; font-size: .85rem; margin: 0 0 .5rem; }
+  .termin-titel { font-size: clamp(1.4rem, 3vw, 2.2rem); color: #000; margin: 0 0 .5rem; }
+  .termin-wann { font-weight: 700; margin: 0 0 .75rem; }
+  .termin-beschreibung :global(p) { margin: 0 0 .5rem; max-width: 70ch; }
+  .termin-beschreibung :global(p:last-child) { margin-bottom: 0; }
+  .termin-aktion { margin: 0; grid-column: 1 / -1; }
+  @media (min-width: 900px) { .termin-aktion { grid-column: auto; } }
+  @media (max-width: 559px) {
+    .termin-inner { grid-template-columns: 1fr; }
+    .termin-datum { width: 6rem; }
+  }
+</style>
