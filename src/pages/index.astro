@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import { loadData, getNews, formatDate, textAlsHtml } from '../lib/data.js';
 import Slider from '../components/Slider.astro';
 import Bild from '../components/Bild.astro';
+import NaechsterTermin from '../components/NaechsterTermin.astro';
 
 const cfg = loadData('einstellungen');
 const { eintraege: kennzahlen = [] } = loadData('kennzahlen');
@@ -48,6 +49,8 @@ const statusLabel = { erledigt: 'erledigt', aktuell: 'aktuell', geplant: 'geplan
       </div>
     </div>
   </section>
+
+  <NaechsterTermin />
 
   <section id="zahlen" class="section-flaeche" aria-label="Kennzahlen">
     <div class="wrap">
